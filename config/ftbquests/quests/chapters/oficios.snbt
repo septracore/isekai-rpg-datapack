@@ -1,0 +1,287 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "oficios"
+	group: ""
+	icon: {
+		id: "minecraft:smithing_table"
+	}
+	id: "15EC000A7E9CBAA6"
+	images: [ ]
+	order_index: 5
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["15EC00007CF56DE4"]
+			id: "15EC007AA3E01A05"
+			rewards: [{
+				count: 5
+				id: "15EC000A9DDA161F"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000ABD177198"
+				item: { count: 1, id: "minecraft:blast_furnace" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15EC007AA3E01A05"]
+			id: "15EC007AC31D757E"
+			rewards: [{
+				count: 8
+				id: "15EC000ADC54CD11"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000AFB92288A"
+				item: { count: 1, id: "minecraft:smithing_table" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15EC007AC31D757E"]
+			icon: {
+				id: "minecraft:anvil"
+			}
+			id: "15EC007AE25AD0F7"
+			rewards: [
+				{
+					count: 20
+					id: "15EC000B1ACF8403"
+					item: {
+						count: 1
+						id: "magic_coins:silver_coin"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "15EC000B3A0CDF7C"
+					item: {
+						count: 1
+						id: "minecraft:iron_ingot"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "isekai:forja"
+				criterion: ""
+				id: "15EC000B594A3AF5"
+				type: "advancement"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+		{
+			dependencies: [
+				"15EC007AE25AD0F7"
+				"15EC0000BB7024D6"
+			]
+			id: "15EC007B01982C70"
+			rewards: [{
+				count: 2
+				id: "15EC000B7887966E"
+				item: {
+					count: 1
+					id: "magic_coins:gold_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000B97C4F1E7"
+				item: { count: 1, id: "minecraft:diamond_chestplate" }
+				type: "item"
+			}]
+			x: 6.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15EC007B01982C70"]
+			id: "15EC007B20D587E9"
+			rewards: [{
+				count: 5
+				id: "15EC000BB7024D60"
+				item: {
+					count: 1
+					id: "magic_coins:gold_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000BD63FA8D9"
+				item: { count: 1, id: "minecraft:netherite_ingot" }
+				type: "item"
+			}]
+			x: 8.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15EC00005DB8126B"]
+			id: "15EC007B4012E362"
+			rewards: [{
+				count: 5
+				id: "15EC000BF57D0452"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000C14BA5FCB"
+				item: { count: 1, id: "minecraft:stonecutter" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["15EC007B4012E362"]
+			id: "15EC007B5F503EDB"
+			rewards: [
+				{
+					count: 10
+					id: "15EC000C33F7BB44"
+					item: {
+						count: 1
+						id: "magic_coins:silver_coin"
+					}
+					type: "item"
+				}
+				{
+					count: 8
+					id: "15EC000C533516BD"
+					item: {
+						count: 1
+						id: "minecraft:lantern"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				count: 64L
+				id: "15EC000C72727236"
+				item: { count: 1, id: "minecraft:bricks" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["15EC007B5F503EDB"]
+			id: "15EC007B7E8D9A54"
+			rewards: [{
+				count: 15
+				id: "15EC000C91AFCDAF"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 16L
+				id: "15EC000CB0ED2928"
+				item: { count: 1, id: "minecraft:bookshelf" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 2.0d
+		}
+		{
+			dependencies: ["15EC00003E7AB6F2"]
+			id: "15EC007B9DCAF5CD"
+			rewards: [{
+				count: 8
+				id: "15EC000CD02A84A1"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000CEF67E01A"
+				item: { count: 1, id: "minecraft:fishing_rod" }
+				type: "item"
+			}]
+			x: 0.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["15EC007B9DCAF5CD"]
+			id: "15EC007BBD085146"
+			rewards: [{
+				count: 15
+				id: "15EC000D0EA53B93"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 10L
+				id: "15EC000D2DE2970C"
+				item: { count: 1, id: "minecraft:cod" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 4.0d
+		}
+		{
+			dependencies: ["15EC007B9DCAF5CD"]
+			id: "15EC007BDC45ACBF"
+			rewards: [{
+				count: 15
+				id: "15EC000D4D1FF285"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				count: 8L
+				id: "15EC000D6C5D4DFE"
+				item: { count: 1, id: "minecraft:golden_carrot" }
+				type: "item"
+			}]
+			x: 2.0d
+			y: 6.0d
+		}
+		{
+			dependencies: ["15EC000157A2EE33"]
+			id: "15EC007BFB830838"
+			rewards: [{
+				id: "15EC000D8B9AA977"
+				item: {
+					count: 1
+					id: "magic_coins:gold_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				id: "15EC000DAAD804F0"
+				item: { count: 1, id: "minecraft:brewing_stand" }
+				type: "item"
+			}]
+			x: 4.0d
+			y: 4.0d
+		}
+	]
+}

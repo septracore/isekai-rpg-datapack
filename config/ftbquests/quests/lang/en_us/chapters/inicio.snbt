@@ -1,0 +1,74 @@
+{
+quest.15EC00001F3D5B79.title: "Bienvenido al nuevo mundo"
+quest.15EC00001F3D5B79.quest_desc: ["Has reencarnado. Marca esta misión y recoge tu equipo inicial."]
+quest.15EC00003E7AB6F2.title: "Primeras herramientas"
+quest.15EC00003E7AB6F2.quest_desc: ["Consigue una mesa de trabajo."]
+quest.15EC00005DB8126B.title: "Pico de piedra"
+quest.15EC00005DB8126B.quest_desc: ["Fabrica un pico de piedra para empezar a minar."]
+quest.15EC00007CF56DE4.title: "Edad de Hierro"
+quest.15EC00007CF56DE4.quest_desc: ["Funde 16 lingotes de hierro."]
+quest.15EC00009C32C95D.title: "Defensa básica"
+quest.15EC00009C32C95D.quest_desc: ["Un aventurero necesita un escudo."]
+quest.15EC0000BB7024D6.title: "Brillo azul"
+quest.15EC0000BB7024D6.quest_desc: ["Encuentra 5 diamantes."]
+quest.15EC0000DAAD804F.title: "Slimes salvajes"
+quest.15EC0000DAAD804F.quest_desc: ["Derrota 5 slimes de Tensura."]
+quest.15EC0000F9EADBC8.title: "Muertos vivientes"
+quest.15EC0000F9EADBC8.quest_desc: ["Derrota 15 zombis."]
+quest.15EC000119283741.title: "Arqueros de hueso"
+quest.15EC000119283741.quest_desc: ["Derrota 15 esqueletos."]
+quest.15EC0001386592BA.title: "Lobos terribles"
+quest.15EC0001386592BA.quest_desc: ["Derrota 5 lobos terribles (Direwolf)."]
+quest.15EC000157A2EE33.title: "Fuego del Nether"
+quest.15EC000157A2EE33.quest_desc: ["Derrota 8 blazes en el Nether."]
+quest.15EC000176E049AC.title: "El dragón del fin"
+quest.15EC000176E049AC.quest_desc: ["Derrota al Dragón del End."]
+quest.15EC0001961DA525.title: "Esencia arcana"
+quest.15EC0001961DA525.quest_desc: ["Reúne 8 esencias arcanas."]
+quest.15EC0001B55B009E.title: "Mesa de inscripción"
+quest.15EC0001B55B009E.quest_desc: ["Fabrica la mesa donde se inscriben los hechizos."]
+quest.15EC0001D4985C17.title: "Libro de hechizos"
+quest.15EC0001D4985C17.quest_desc: ["Consigue un libro de hechizos de hierro."]
+quest.15EC0001F3D5B790.title: "Encantador"
+quest.15EC0001F3D5B790.quest_desc: ["Fabrica una mesa de encantamientos."]
+quest.15EC000213131309.title: "Rango Bronce"
+quest.15EC000213131309.quest_desc: ["Requiere Edad de Hierro y Slimes salvajes."]
+quest.15EC000232506E82.title: "Rango Plata"
+quest.15EC000232506E82.quest_desc: ["Requiere Brillo azul y Lobos terribles."]
+quest.15EC0002518DC9FB.title: "Rango Oro"
+quest.15EC0002518DC9FB.quest_desc: ["Requiere Libro de hechizos y Fuego del Nether."]
+quest.15EC000270CB2574.title: "Héroe del reino"
+quest.15EC000270CB2574.quest_desc: ["Requiere derrotar al Dragón del End."]
+quest.15EC007A26EAAC21.title: "Pilar de viaje"
+quest.15EC007A26EAAC21.quest_desc: ["Acércate al pilar de una ciudad."]
+quest.15EC007A4628079A.title: "Trabajo del día"
+quest.15EC007A4628079A.quest_desc: ["Completa las 3 misiones diarias."]
+quest.15EC007A65656313.title: "Explorador de mazmorras"
+quest.15EC007A65656313.quest_desc: ["Llega al campamento de una mazmorra."]
+quest.15EC007A84A2BE8C.title: "Defensor del reino"
+quest.15EC007A84A2BE8C.quest_desc: ["Ayuda a derrotar una incursión."]
+quest.15EC007AA3E01A05.title: "Alto horno"
+quest.15EC007AA3E01A05.quest_desc: ["Fabrica un alto horno."]
+quest.15EC007AC31D757E.title: "Mesa de herrería"
+quest.15EC007AC31D757E.quest_desc: ["Fabrica una mesa de herrería."]
+quest.15EC007AE25AD0F7.title: "Primera forja"
+quest.15EC007AE25AD0F7.quest_desc: ["Mejora un arma o armadura en la Herrería y Forja de una ciudad."]
+quest.15EC007B01982C70.title: "Peto de diamante"
+quest.15EC007B01982C70.quest_desc: ["Consigue un peto de diamante."]
+quest.15EC007B20D587E9.title: "Metal legendario"
+quest.15EC007B20D587E9.quest_desc: ["Consigue un lingote de netherita."]
+quest.15EC007B4012E362.title: "Cantero"
+quest.15EC007B4012E362.quest_desc: ["Fabrica un cortapiedras."]
+quest.15EC007B5F503EDB.title: "Constructor"
+quest.15EC007B5F503EDB.quest_desc: ["Reúne 64 bloques de ladrillo."]
+quest.15EC007B7E8D9A54.title: "Biblioteca"
+quest.15EC007B7E8D9A54.quest_desc: ["Reúne 16 estanterías."]
+quest.15EC007B9DCAF5CD.title: "Pescador"
+quest.15EC007B9DCAF5CD.quest_desc: ["Consigue una caña de pescar."]
+quest.15EC007BBD085146.title: "Buena pesca"
+quest.15EC007BBD085146.quest_desc: ["Pesca 10 bacalaos."]
+quest.15EC007BDC45ACBF.title: "Cocina de lujo"
+quest.15EC007BDC45ACBF.quest_desc: ["Prepara 8 zanahorias doradas."]
+quest.15EC007BFB830838.title: "Alquimista"
+quest.15EC007BFB830838.quest_desc: ["Fabrica un soporte para pociones."]
+}

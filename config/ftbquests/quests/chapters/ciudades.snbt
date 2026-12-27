@@ -1,0 +1,124 @@
+{
+	default_hide_dependency_lines: false
+	default_quest_shape: ""
+	filename: "ciudades"
+	group: ""
+	icon: {
+		id: "minecraft:lodestone"
+	}
+	id: "15EC0009463727EC"
+	images: [ ]
+	order_index: 4
+	quest_links: [ ]
+	quests: [
+		{
+			dependencies: ["15EC00001F3D5B79"]
+			icon: {
+				id: "minecraft:lodestone"
+			}
+			id: "15EC007A26EAAC21"
+			rewards: [{
+				count: 10
+				id: "15EC000965748365"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "isekai:ciudad"
+				criterion: ""
+				id: "15EC000984B1DEDE"
+				type: "advancement"
+			}]
+			x: 0.0d
+			y: 0.0d
+		}
+		{
+			dependencies: ["15EC007A26EAAC21"]
+			icon: {
+				id: "minecraft:writable_book"
+			}
+			id: "15EC007A4628079A"
+			rewards: [{
+				count: 20
+				id: "15EC0009A3EF3A57"
+				item: {
+					count: 1
+					id: "magic_coins:silver_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "isekai:diaria"
+				criterion: ""
+				id: "15EC0009C32C95D0"
+				type: "advancement"
+			}]
+			x: 2.0d
+			y: -1.0d
+		}
+		{
+			dependencies: ["15EC007A26EAAC21"]
+			icon: {
+				id: "minecraft:spawner"
+			}
+			id: "15EC007A65656313"
+			rewards: [
+				{
+					count: 20
+					id: "15EC0009E269F149"
+					item: {
+						count: 1
+						id: "magic_coins:silver_coin"
+					}
+					type: "item"
+				}
+				{
+					id: "15EC000A01A74CC2"
+					item: {
+						count: 1
+						id: "minecraft:golden_apple"
+					}
+					type: "item"
+				}
+			]
+			tasks: [{
+				advancement: "isekai:mazmorra"
+				criterion: ""
+				id: "15EC000A20E4A83B"
+				type: "advancement"
+			}]
+			x: 2.0d
+			y: 1.0d
+		}
+		{
+			dependencies: [
+				"15EC007A4628079A"
+				"15EC007A65656313"
+			]
+			icon: {
+				id: "minecraft:bell"
+			}
+			id: "15EC007A84A2BE8C"
+			rewards: [{
+				count: 2
+				id: "15EC000A402203B4"
+				item: {
+					count: 1
+					id: "magic_coins:gold_coin"
+				}
+				type: "item"
+			}]
+			tasks: [{
+				advancement: "isekai:incursion"
+				criterion: ""
+				id: "15EC000A5F5F5F2D"
+				type: "advancement"
+			}]
+			x: 4.0d
+			y: 0.0d
+		}
+	]
+}
