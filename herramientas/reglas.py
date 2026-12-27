@@ -856,6 +856,44 @@ for i in range(1,9):
 tellraw @s {{"text":"Falta cargar parte del terreno. Obra cancelada."}}""")
 w("admin/reconstruir","\n".join(reconstruir+['tellraw @s {"text":"Acércate al pilar de la ciudad."}']))
 
+# Las ocho ciudades seguidas desde la consola, sin nadie conectado. Cada una espera a que cargue su terreno y sus vecinos.
+carga, hacer, revisa, suelta = [], [], [], []
+for i in range(1,9):
+    x,y,z=XYZ[str(i)]
+    r=62 if i==1 else 42
+    zona=f"{(x-r-8)//16*16} {(z-r-8)//16*16} {(x+r+8)//16*16+15} {max(z+r+8,z+r+27)//16*16+15}"
+    si=f"execute if score #obra isekai_t matches {i} in overworld"
+    puerta=f"{x+21} {y+6} {z+10}"
+    carga.append(f"{si} run forceload add {zona}")
+    hacer += [f"{si} positioned {x} {y} {z} unless entity @e[type=marker,tag=isekai_plaza,distance=..5] run return run schedule function isekai:admin/obras_hacer 60t replace",
+              f"{si} run setblock {puerta} air",
+              f"{si} positioned {x} {y} {z} run function isekai:admin/obra{i}",
+              f"{si} unless block {puerta} iron_door run return run schedule function isekai:admin/obras_hacer 60t replace"]
+    revisa += [f"{si} positioned {x} {y} {z} store result score #npc isekai_t if entity @e[type=villager,tag=isekai_npc,distance=..90]",
+               f"{si} positioned {x} {y} {z} store result score #plaza isekai_t if entity @e[type=marker,tag=isekai_plaza,distance=..90]",
+               f"{si} positioned {x} {y} {z} store result score #guardias isekai_t if entity @e[type=guardvillagers:guard,tag=isekai_guardia,distance=..110]",
+               f"{si} positioned {x} {y} {z} store result score #puestos isekai_t if entity @e[type=marker,tag=isekai_puesto,distance=..110]",
+               f"{si} positioned {x} {y} {z} store result score #pilar isekai_t if block ~ ~ ~ lodestone",
+               f"{si} positioned {x} {y} {z} as @e[type=villager,tag=isekai_npc,distance=..90] if data entity @s Offers.Recipes[{{sell:{{id:\"{S}\"}}}}] run scoreboard players add #venta isekai_t 1"]
+    suelta.append(f"{si} run forceload remove {zona}")
+w("admin/obras","""
+execute if entity @a run return run say ISEKAI: hay jugadores conectados. Obras canceladas.
+execute if score #ev isekai_t matches 1 run return run say ISEKAI: hay una incursion activa. Obras canceladas.
+scoreboard players set #obra isekai_t 1
+function isekai:admin/obras_carga
+""")
+w("admin/obras_carga","\n".join(carga+["schedule function isekai:admin/obras_hacer 160t replace"]))
+w("admin/obras_hacer","\n".join(["execute if entity @a run return run say ISEKAI: entro un jugador. Obras detenidas."]+hacer+["schedule function isekai:admin/obras_revisa 40t replace"]))
+w("admin/obras_revisa","\n".join(["scoreboard players set #venta isekai_t 0"]+revisa+[
+    "execute store result storage isekai:o r.i int 1 run scoreboard players get #obra isekai_t",
+    *[f"execute store result storage isekai:o r.{k} int 1 run scoreboard players get #{n} isekai_t" for k,n in
+      [("n","npc"),("v","venta"),("p","plaza"),("g","guardias"),("u","puestos"),("l","pilar")]],
+    "function isekai:admin/obras_dice with storage isekai:o r"]+suelta+[
+    "scoreboard players add #obra isekai_t 1",
+    "execute if score #obra isekai_t matches ..8 run return run schedule function isekai:admin/obras_carga 40t replace",
+    "say ISEKAI: ocho ciudades terminadas."]))
+w("admin/obras_dice","$say ISEKAI ciudad $(i): npc=$(n) compran=$(v) plaza=$(p) guardias=$(g) puestos=$(u) pilar=$(l) puertas=1")
+
 # La cama de la posada o del campo no sustituye a la iglesia vinculada.
 recordar, volver = [], ["scoreboard players reset @s dormir",
                         "execute unless score @s ir_iglesia matches 1..8 run scoreboard players set @s ir_iglesia 1"]
