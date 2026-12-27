@@ -24,6 +24,7 @@ gamerule spawnRadius 2
 gamerule mobGriefing false
 gamerule commandModificationBlockLimit 300000
 function isekai:c/datos
+function isekai:c/inicio with storage isekai:c c1
 function isekai:misiones_datos
 scoreboard players set #ev isekai_t 0
 scoreboard players set #ev_c isekai_t 0

@@ -1,2 +1,2 @@
-scoreboard players set #i isekai_t 1
+scoreboard players set #i isekai_t 2
 function isekai:admin/carga
