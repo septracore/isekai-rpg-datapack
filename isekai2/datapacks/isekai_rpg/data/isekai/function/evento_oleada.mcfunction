@@ -1,4 +1,4 @@
-execute if entity @e[tag=isekai_ev,distance=..120] run return run execute as @e[tag=isekai_ev,distance=64..120] run tp @s ~ ~1 ~
+execute if entity @e[tag=isekai_ev,distance=..120] run return run execute as @e[tag=isekai_ev,distance=35..120] run tp @s ~ ~1 ~
 execute if score #ev_o isekai_t matches 4.. run return run function isekai:evento_gana
 scoreboard players add #ev_o isekai_t 1
 title @a[distance=..100] actionbar ["",{"text":"Oleada ","color":"red"},{"score":{"name":"#ev_o","objective":"isekai_t"},"color":"gold"},{"text":" de 4","color":"red"}]
