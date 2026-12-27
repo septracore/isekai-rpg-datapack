@@ -98,7 +98,17 @@ ACTUALIZACION DE CIUDADES (cuando el administrador la active)
    Usa el mismo nombre de jugador siempre. Prueba primero con un objeto corriente.
 3. En la planta baja de la posada usa /trigger hospedaje set 1 para pagar 5 de plata
    hasta el proximo amanecer. El 2 compra 7 dias por 25 y el 3 compra 30 por 90.
-   Son dias del juego compartidos entre posadas. No se renueva automaticamente.
+   Son dias del juego. Cada posada tiene dos cuartos individuales. Si esta llena no cobra.
+   /trigger hospedaje set 4 entra a tu cuarto. Dentro, /trigger hospedaje set 5 sale.
+   /trigger hospedaje set 6 consulta la reserva estando en esa posada.
+   Renueva ANTES de vencer con /trigger hospedaje set 11, 12 o 13 (1, 7 o 30 dias).
+   Se suma el plazo a lo que te queda. No hay renovacion automatica.
+   Cuando vence vuelves a recepcion y otro jugador puede alquilar el cuarto.
+   Dentro, guarda en el armario con /trigger hospedaje set 1001. Consulta con 20001
+   y retira con la mano vacia con 10001. Para los espacios 1 a 54 suma el numero
+   a 1000, 20000 o 10000. Solo tu puedes consultar tu armario desde un cuarto pagado.
+   Conservas tus cosas al vencer. Alquila otra vez en cualquier posada para recuperarlas.
+   La boveda del banco es independiente. No dejes objetos tirados ni en barriles comunes.
 4. Ve al gremio de aventureros. Usa /trigger gremio set 2 para inscribirte.
    Cambia el 2 por 3 para artesania, 4 herreria, 5 cocina o 6 magia. Puedes tener varios.
    /trigger gremio muestra tu ficha, misiones y botones para preparar los comandos.
@@ -131,3 +141,10 @@ ENCARGOS DE OFICIO
    Los pedidos abiertos conservan su avance hasta que cobres.
 4. En el gremio central /trigger gremio muestra los logros conseguidos.
    Al registrarte como aventurero tambien veras el destino y la oleada de una emergencia.
+
+COMBATE ENTRE JUGADORES
+- Empiezas en PvE. Usa /pvp status para verificar tu estado.
+- /pvp on activa el combate con otros jugadores que tambien lo hayan elegido.
+- /pvp off vuelve a PvE. Las protecciones de ciudad y equipo se siguen aplicando.
+- /pvp block Jugador y /pvp unblock Jugador gestionan excepciones.
+- PvE no impide el dano ambiental, de monstruos o trampas.

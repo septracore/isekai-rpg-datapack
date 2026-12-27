@@ -54,3 +54,10 @@
 - Cobertura reversible de bloques técnicos y comprobación de catálogos por consola.
 - Paquetes reproducibles separados para servidor y cliente, con sumas SHA-256 y guía de instalación para Claude.
 - No se han añadido mods ni se ha desplegado en el servidor activo.
+
+### Privacidad y combate · preparada para instalación
+
+- Dos habitaciones por ciudad con renovación explícita, cierre al vencer y armario privado por UUID independiente del banco.
+- Reforma de posadas existentes sin regenerar ciudades. Reemplaza la planta superior.
+- PvP Toggle 1.0.2 para el servidor, configuración bilateral y primera entrada en PvE. Sin cambios de mods en cliente.
+- Pruebas de geometría, referencias, contratos de privacidad y verificación SHA-512 del mod. Pendiente de probar en Minecraft.

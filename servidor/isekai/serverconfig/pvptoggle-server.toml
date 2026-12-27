@@ -1,0 +1,7 @@
+# PvP Toggle 1.0.2, NeoForge 1.21.1
+one-sided-toggle = false
+take-effect-time = 0
+cancel-pending-off-on-attack = true
+send-action-messages = true
+block-knockback = true
+block-player-pushing = true

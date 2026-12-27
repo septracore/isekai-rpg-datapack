@@ -1,6 +1,6 @@
 # Mods de Isekai RPG
 
-NeoForge 21.1.268 · Minecraft 1.21.1 · Java 21. Servidor: 42 mods. Jugadores: 47 (los del servidor menos Simple Login, más 6 solo de cliente).
+NeoForge 21.1.268 · Minecraft 1.21.1 · Java 21. Servidor: 42 mods actuales, 43 tras esta entrega. Jugadores: 47 (se excluyen Simple Login y PvP Toggle, se suman 6 de cliente).
 
 Los `.jar` no están en este repositorio: pesan mucho y son de sus autores. Se copian del panel del servidor
 (`/mods` y `/mods/cliente/ISEKAI-RPG/mods`). Las versiones de cliente y servidor deben ser idénticas.
@@ -26,3 +26,14 @@ Los `.jar` no están en este repositorio: pesan mucho y son de sus autores. Se c
 | **Solo cliente** | `sodium-neoforge-0.6.13+mc1.21.1.jar`, `iris-neoforge-1.8.12+mc1.21.1.jar`, `entityculling-neoforge-1.12.3-mc1.21.1.jar`, `jei-1.21.1-neoforge-19.76.1.484.jar`, `mezz_config-1.21.1-neoforge-0.7.6-standalone.jar` (lo exige JEI), `nemos-inventory-sorting-NeoForge-1.21.1-1.8.2.1.jar` (ordenar inventario y cofres) |
 
 Shader: `MakeUp-UltraFast-9.6a.zip` (viene apagado). Texturas: `Faithful-32x-1.21.1.zip` y encima `3D-Remix-1.6.3.zip` (antes Excalibur, retirado).
+
+## Nuevo mod para el servidor · pendiente de instalar
+
+[PvP Toggle 1.0.2](https://modrinth.com/mod/advanced-pvp-toggle/version/EgHuVW8o) · [JAR oficial](https://cdn.modrinth.com/data/HmdQM9Au/versions/EgHuVW8o/pvptoggle-1.0.2.jar) · 2 629 155 bytes.
+Minecraft 1.21.1 y NeoForge 21.1.x. Sin dependencias obligatorias adicionales en servidor. Se usan comandos, sin interfaz opcional. No hace falta instalar nada en los clientes.
+
+SHA-512 oficial verificado durante la preparación:
+
+`6d8b3f30cd6029b0d55b635dc6cab7634bb83342f67ea13d204c0ccfe2ed8768ee90d3480abfaaa5dee19a620f7b0958e9aaaee10246ea7cdd498febe567977a`
+
+El mod por sí solo arranca con PvP permitido. El datapack aplica `pvpadmin forceoff` a cada jugador sin la marca de inicialización y solo lo marca cuando el comando tiene éxito. No elimina la elección posterior. Conservar juntos los datos del mod, las etiquetas de jugadores y el mundo al restaurar. El archivo pvptoggle-server.toml configura protección mutua y salida inmediata.

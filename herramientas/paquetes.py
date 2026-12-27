@@ -41,13 +41,14 @@ def revisar(datos):
 def paquetes():
     datos = archivos(PACK,PREFIX,{".mcfunction",".json",".mcmeta"})
     revisar(datos)
-    completo = dict(datos)
+    pvp = {"isekai2/serverconfig/pvptoggle-server.toml": ROOT/"servidor/isekai/serverconfig/pvptoggle-server.toml"}
+    completo = {**datos, **pvp}
     for carpeta, destino in [("isekai/serverconfig/ftbranks","isekai2/serverconfig/ftbranks/"),
                               ("config/ftbquests/quests","config/ftbquests/quests/")]:
         completo.update(archivos(ROOT/"servidor"/carpeta,destino,{".snbt"}))
     completo["config/SimpleLogin/config.yml"] = ROOT/"servidor/config/SimpleLogin/config.yml"
     cliente = {n:ROOT/"cliente"/n for n in ("LEEME.txt","Teclas.html")}
-    return {"solo-datapack.zip":datos,"mundo.zip":completo,"cliente-cambios.zip":cliente}
+    return {"solo-datapack.zip":datos,"servidor-actualizacion.zip":{**datos, **pvp},"mundo.zip":completo,"cliente-cambios.zip":cliente}
 
 
 def comprobar(zipfile, entradas):

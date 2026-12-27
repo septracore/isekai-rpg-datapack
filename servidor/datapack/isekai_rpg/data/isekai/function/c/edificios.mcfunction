@@ -61,6 +61,7 @@ summon marker ~-32 ~1 ~12 {Tags:["isekai_c","isekai_forja"]}
 summon text_display ~-32 ~6 ~19 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"HERRERÍA Y FORJA","color":"gold","bold":true}'}
 summon text_display ~-32 ~6 ~5 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"HERRERÍA Y FORJA","color":"gold","bold":true}'}
 execute positioned ~19 ~ ~12 run function isekai:c/casa2 with storage isekai:b p
+execute positioned ~19 ~ ~12 run function isekai:c/habitaciones with storage isekai:b p
 fill ~15 ~1 ~14 ~16 ~1 ~16 barrel[facing=up]
 $fill ~22 ~1 ~11 ~22 ~1 ~14 $(d)_slab[type=top]
 execute positioned ~21 ~1 ~13 run function isekai:c/npc {k:"posadera"}

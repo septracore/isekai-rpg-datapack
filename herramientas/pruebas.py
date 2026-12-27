@@ -12,6 +12,15 @@ random.seed(4)
 bad=("wall","fence","torch","pane","stairs","carpet","bed","ladder","barrel","lantern","grass","leaves","log","lodestone","anvil","candle","dirt","podzol","bars")
 for i,p in D.items():
     V.clear(); st.clear(); run("c/ciudad",dict(p),(0,0,0))
+    # Puertas, separación, espacio de llegada y acceso al pasillo de la posada.
+    for dz in (-2,2):
+        for altura,mitad in ((6,"lower"),(7,"upper")):
+            assert V[21,altura,12+dz].startswith("iron_door[half="+mitad)
+            assert (19,altura,12+dz) not in V
+        assert "bed" in V[16,6,12+dz]
+        assert V[14,7,12+dz] == p["p"]
+    assert all(V[x,y,12]==p["p"] for y in range(6,10) for x in range(15,21))
+    assert V[23,6,16].startswith("ladder")
     c=[(k,b) for k,b in V.items() if not any(x in b for x in bad) and "[" not in b and k[1]>0]
     s=random.sample(c,40); n=len(st["npc"])
     w(f"ver{i}","\n".join(f"execute if block {co0(x)} {co0(y)} {co0(z)} {b} run scoreboard players add #bien isekai_t 1" for (x,y,z),b in s) if 0 else "\n".join(f"execute if block ~{x} ~{y} ~{z} {b} run scoreboard players add #bien isekai_t 1" for (x,y,z),b in s))

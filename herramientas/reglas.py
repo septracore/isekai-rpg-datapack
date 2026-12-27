@@ -611,29 +611,82 @@ open(F+"/borrar.mcfunction","w").write("# Quita una criatura sin dejar botin: ca
 
 # Servicios de ciudad. Todas las posiciones parten del marcador de plaza (suelo + 1).
 w("servicios", """
-execute positioned ~19 ~5 ~12 positioned ~-5 ~ ~-5 if entity @s[dx=10,dy=4,dz=10] run function isekai:posada/cuarto
-execute if score @s hospedaje matches 1..3 positioned ~19 ~ ~12 if entity @s[distance=..7] run function isekai:posada/pagar
+execute if score @s hospedaje matches 1..13 run function isekai:posada/recepcion
 execute if score @s banco matches 1.. positioned ~-19 ~ ~-12 if entity @s[distance=..7] run function isekai:banco/menu
 execute if score @s gremio matches 13..16 run function isekai:gremio/sedes
 execute if score @s gremio matches 1..6 positioned ~-19 ~ ~12 if entity @s[distance=..7] run function isekai:gremio/menu
 """)
-w("posada/cuarto", """
-execute store result score #hoy isekai_t run time query day
-execute if score @s salida > #hoy isekai_t run return 1
-tp @s ~5 ~-5 ~5
-tellraw @s {"text":"Recepción · 1, 7 o 30 días de juego. Usa /trigger hospedaje set 1, 2 o 3. Precios 5, 25 o 90 plata.","color":"yellow"}
+# Solo el servidor calcula las habitaciones y el UUID. Identidad independiente del nombre.
+tick = ["execute as @a[tag=!ir_pve] run function isekai:pvp/inicio"]
+recepcion = []
+reforma = []
+for i in range(1,9):
+    x,y,z = XYZ[str(i)]
+    x,z = x+19,z+12
+    # El pasillo ocupa x+2..x+4. Los cuartos quedan al oeste de las puertas.
+    tick.append(f"execute in overworld positioned {x-4} {y+6} {z-4} as @a[dx=5,dy=3,dz=8] run function isekai:posada/planta{i}")
+    recepcion.append(f"execute positioned {x} {y+1} {z} positioned ~-5 ~ ~-5 if entity @s[dx=10,dy=8,dz=10] positioned ~5 ~ ~5 run return run function isekai:posada/hotel{i}")
+    reforma.append(f"execute positioned {x} {y+1} {z} if entity @s[distance=..5] run return run function isekai:posada/reforma{i}")
+    w(f"posada/reforma{i}",f"""
+execute positioned {x} {y} {z} run function isekai:c/habitaciones with storage isekai:c c{i}
+tellraw @s {{"text":"Revisa puertas, tabiques, camas y pasillo."}}
 """)
-w("posada/pagar", """
+    habitaciones = []
+    hotel = ["execute store result score #hoy isekai_t run time query day"]
+    libres = []
+    for letra,dz in (("A",-2),("B",2)):
+        k = f"r{i}{letra}"
+        args = f'{{k:"{k}",x:{x},y:{y+1},z:{z},alto:{y+6},puerta:{z+dz},letra:"{letra}"}}'
+        habitaciones.append(f"execute positioned {x-4} {y+6} {z+dz-2 if dz<0 else z+1} if entity @s[dx=5,dy=3,dz=3] run return run function isekai:posada/cuarto {args}")
+        hotel.extend([
+            f"execute unless block ~2 ~5 ~{dz} minecraft:iron_door run return run tellraw @s "+'{"text":"Esta posada necesita la reforma de habitaciones."}',
+            f"execute store result score #propio isekai_t run function isekai:posada/propio {{k:\"{k}\"}}",
+            f"execute if score #propio isekai_t matches 1 run return run function isekai:posada/cliente {args}"
+        ])
+        libres.append(f"execute unless score #{k} salida > #hoy isekai_t run return run function isekai:posada/pagar {args}")
+    hotel.extend(['execute unless score @s hospedaje matches 1..3 run return run tellraw @s {"text":"Sin reserva aquí. Usa /trigger hospedaje set 1, 2 o 3 para 1, 7 o 30 días por 5, 25 o 90 de plata."}',
+                  *libres,'tellraw @s {"text":"Posada completa. No se ha cobrado nada."}'])
+    w(f"posada/hotel{i}","\n".join(hotel))
+    w(f"posada/planta{i}","\n".join(habitaciones))
+w("posada/recepcion","\n".join(recepcion))
+w("admin/posada","execute unless dimension minecraft:overworld run return 0\n"+"\n".join(reforma))
+w("privacidad","\n".join(tick))
+j("../minecraft/tags/function/tick",{"values":["isekai:privacidad"]})
+w("pvp/inicio","""
+execute store success score #off isekai_t run pvpadmin forceoff @s
+execute if score #off isekai_t matches 1 run tag @s add ir_pve
+""")
+w("posada/propio","""
 execute store result score #hoy isekai_t run time query day
-execute if score @s salida > #hoy isekai_t run return run tellraw @s {"text":"Tu estancia sigue activa."}
-"""+"\n".join(f"execute if score @s hospedaje matches {i} run function isekai:posada/reserva {{n:{precio},dias:{dias}}}" for i,(precio,dias) in enumerate([(5,1),(25,7),(90,30)],1)))
-w("posada/reserva", """
-execute store result score #ok isekai_t run clear @s magic_coins:silver_coin 0
-execute unless score #ok isekai_t matches $(n).. run return run tellraw @s {"text":"Faltan monedas.","color":"red"}
+execute unless score #$(k) salida > #hoy isekai_t run return 0
+execute unless data storage isekai:hotel $(k) run return 0
+data modify storage isekai:tmp ocupante set from entity @s UUID
+execute store success score #otro isekai_t run data modify storage isekai:tmp ocupante set from storage isekai:hotel $(k)
+execute if score #otro isekai_t matches 1 run return 0
+return 1
+""")
+w("posada/cuarto","""
+execute store result score #propio isekai_t run function isekai:posada/propio {k:"$(k)"}
+execute unless score #propio isekai_t matches 1 run return run tp @s $(x) $(y) $(z)
+execute if score @s hospedaje matches 5 run return run tp @s $(x) $(y) $(z)
+execute if score @s hospedaje matches 1001.. run function isekai:posada/armario
+""")
+w("posada/cliente","""
+execute if score @s hospedaje matches 4 run return run tp @s $(x) $(alto) $(puerta)
+execute if score @s hospedaje matches 11..13 run return run function isekai:posada/pagar {k:"$(k)",letra:"$(letra)"}
+tellraw @s ["Cuarto $(letra) · Pagado hasta el amanecer del día ",{"score":{"name":"#$(k)","objective":"salida"}},". Entrar: /trigger hospedaje set 4 · Renovar: 11, 12 o 13."]
+""")
+w("posada/pagar","\n".join(
+    f'execute if score @s hospedaje matches {i+offset} run return run function isekai:posada/reserva {{k:"$(k)",letra:"$(letra)",n:{precio},dias:{dias}}}'
+    for offset in (0,10) for i,(precio,dias) in enumerate([(5,1),(25,7),(90,30)],1)))
+w("posada/reserva","""
+execute store result score #mon isekai_t run clear @s magic_coins:silver_coin 0
+execute unless score #mon isekai_t matches $(n).. run return run tellraw @s {"text":"Faltan monedas.","color":"red"}
 clear @s magic_coins:silver_coin $(n)
-scoreboard players operation @s salida = #hoy isekai_t
-scoreboard players add @s salida $(dias)
-tellraw @s ["Estancia pagada hasta el amanecer del día ",{"score":{"name":"@s","objective":"salida"}}]
+data modify storage isekai:hotel $(k) set from entity @s UUID
+execute unless score #$(k) salida > #hoy isekai_t run scoreboard players operation #$(k) salida = #hoy isekai_t
+scoreboard players add #$(k) salida $(dias)
+tellraw @s ["Cuarto $(letra) · Entrar con /trigger hospedaje set 4 · Pagado hasta el día ",{"score":{"name":"#$(k)","objective":"salida"}}]
 """)
 # Clave de cuenta derivada del UUID completo. El jugador solo elige el índice.
 w("banco/menu", """
@@ -668,7 +721,9 @@ clear @s magic_coins:gold_coin 5
 scoreboard players add @s espacios 540
 tellraw @s ["Espacios ",{"score":{"name":"@s","objective":"espacios"}}]
 """)
-w("banco/espacio","\n".join(f"data modify storage isekai:tmp llave.u{i} set from entity @s UUID[{i}]" for i in range(4))+"""
+def espacio(prefijo,accion,limite):
+    return ("data modify storage isekai:tmp llave.tipo set value "+prefijo+"\n"+"\n".join(f"data modify storage isekai:tmp llave.u{i} set from entity @s UUID[{i}]" for i in range(4))+"""
+scoreboard players operation #operacion isekai_t = @s banco
 scoreboard players operation #slot isekai_t = @s banco
 execute if score @s banco matches 1001..9999 run scoreboard players remove #slot isekai_t 1000
 execute if score @s banco matches 10000..19999 run scoreboard players remove #slot isekai_t 10000
@@ -677,12 +732,14 @@ execute unless score #slot isekai_t matches 1.. run return 0
 execute if score #slot isekai_t > @s espacios run return run tellraw @s {"text":"Espacio no contratado."}
 execute store result storage isekai:tmp llave.s int 1 run scoreboard players get #slot isekai_t
 function isekai:banco/operar with storage isekai:tmp llave
-""")
-key="u$(u0)_$(u1)_$(u2)_$(u3).s$(s)"
+""").replace("@s banco","@s "+accion).replace("> @s espacios",limite)
+w("banco/espacio",espacio("u","banco","> @s espacios"))
+w("posada/armario",espacio("h","hospedaje","matches 55..")+"scoreboard players set @s hospedaje 0")
+key="$(tipo)$(u0)_$(u1)_$(u2)_$(u3).s$(s)"
 w("banco/operar", """
-execute if score @s banco matches 1001..9999 run return run function isekai:banco/guardar with storage isekai:tmp llave
+execute if score #operacion isekai_t matches 1001..9999 run return run function isekai:banco/guardar with storage isekai:tmp llave
 execute unless data storage isekai:bovedas KEY run return run tellraw @s {"text":"Espacio vacío."}
-execute if score @s banco matches 20001.. run return run tellraw @s ["Contenido ",{"nbt":"KEY.id","storage":"isekai:bovedas"}," × ",{"nbt":"KEY.count","storage":"isekai:bovedas"}]
+execute if score #operacion isekai_t matches 20001.. run return run tellraw @s ["Contenido ",{"nbt":"KEY.id","storage":"isekai:bovedas"}," × ",{"nbt":"KEY.count","storage":"isekai:bovedas"}]
 execute if data entity @s SelectedItem run return run tellraw @s {"text":"Deja la mano libre."}
 execute if entity @e[tag=isekai_aux,type=armor_stand,distance=..1] run return 0
 summon armor_stand ~ ~ ~ {Tags:["isekai_aux"],Invisible:1b,Marker:1b,NoGravity:1b}

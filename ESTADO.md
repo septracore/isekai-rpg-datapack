@@ -115,7 +115,7 @@ Los `.jar`, el mundo, el paquete comprimido, ninguna contraseña y los archivos 
 
 ## Actualización en pruebas, pendiente de instalar en MCServerHost
 
-Se mantienen mundo, coordenadas y mods. Las 8 ciudades se simularon localmente.
+Se mantienen el mundo y las coordenadas. La nueva entrega requiere PvP Toggle 1.0.2 en el servidor. Las 8 ciudades se simularon localmente.
 La prueba anterior en el servidor corresponde a la versión previa. Falta validar el arranque,
 las transacciones con componentes de mods, los permisos de FTB y el rendimiento en clientes.
 Consulta cliente/LEEME.txt para precios, controles y comandos. Los méritos de aventura son
@@ -127,7 +127,7 @@ Artesanía, herrería, cocina y magia ofrecen encargos en los puestos y talleres
 1. Sin jugadores, detener el servidor. En File manager archivar y descargar isekai2 y config.
    Verificar la copia, incluido level.dat, region, data y playerdata. No compartirla.
 2. Probar en una copia aislada con los mismos mods. Sustituir solo isekai2/datapacks/isekai_rpg
-   por servidor/datapack/isekai_rpg. El zip completo incluye también configuraciones.
+   por servidor/datapack/isekai_rpg, instalar PvP Toggle y su TOML como indica INSTALAR-CLAUDE.md.
 3. Arrancar y revisar Console por errores de funciones. Entrar solo el dueño y viajar al pilar.
 4. Para conservar edificios usar /function isekai:admin/actualizar a menos de 5 bloques.
    Renueva recetas y sustituye jigsaws de la casa de plantilla por madera. No borra bloques de comandos.
@@ -140,3 +140,9 @@ Artesanía, herrería, cocina y magia ofrecen encargos en los puestos y talleres
    reiniciar y retirarlo. Probar estancia al amanecer, muerte y defensa. Medir FPS con F3.
    Si falla, detener y restaurar desde la copia verificada antes de abrir a jugadores.
 7. Distribuir LEEME.txt y Teclas.html sin reemplazar la dirección privada del paquete real.
+
+## Privacidad y combate · pendiente de probar en MCServerHost
+
+Usar INSTALAR-CLAUDE.md como guía vigente. Hay 16 habitaciones con puertas y control por UUID, dos por posada. La reserva de 1, 7 o 30 días del mundo caduca al amanecer. El huésped puede ampliar el plazo sin perder lo pagado. Un armario personal de 54 espacios lo acompaña al cambiar de ciudad y queda bloqueado sin alojamiento. La bóveda del banco conserva su clave anterior y sus 540 a 5400 espacios. El almacenamiento privado no protege objetos soltados en el suelo ni contenedores normales. El operador y quien acceda a los archivos del mundo tienen acceso administrativo. Con online-mode=false es esencial verificar que Simple Login bloquea comandos y acciones antes de autenticarse. No cambiar nombres de jugador.
+
+PvE inicial, PvP por elección de ambos. El ZIP servidor-actualizacion.zip contiene la configuración del nuevo mod y el datapack. El JAR se descarga aparte. Faltan pruebas de dos jugadores, rendimiento y compatibilidad con ataques de mods.
