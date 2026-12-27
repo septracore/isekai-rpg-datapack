@@ -1,6 +1,6 @@
 # Usa un Plano de Casa: reclama el terreno (16x16) donde esta el jugador y construye la casa
 execute unless dimension minecraft:overworld run return run title @s actionbar {"text":"Las casas solo se construyen en el mundo normal","color":"red"}
-execute if entity @s[tag=isekai_prot] run return run title @s actionbar {"text":"No puedes construir dentro de una aldea","color":"red"}
+execute if entity @s[tag=isekai_ahora] run return run title @s actionbar {"text":"No puedes construir dentro de una ciudad","color":"red"}
 scoreboard players set @s isekai_t 0
 execute store result score @s isekai_t run ftbchunks claim
 execute if score @s isekai_t matches ..0 run return run title @s actionbar {"text":"Usa el plano en un terreno libre (y con terrenos disponibles)","color":"red"}

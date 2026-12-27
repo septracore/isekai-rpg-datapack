@@ -7,6 +7,11 @@ title @a[tag=isekai_ahora,tag=!isekai_dentro] actionbar {"text":"Entras en una z
 title @a[tag=!isekai_ahora,tag=isekai_dentro] actionbar {"text":"Sales de la zona segura: cuidado","color":"red"}
 tag @a[tag=isekai_ahora] add isekai_dentro
 tag @a[tag=!isekai_ahora] remove isekai_dentro
+# En la ciudad nadie rompe ni pone bloques (modo aventura); al salir vuelve supervivencia
+tag @a[tag=isekai_ahora,gamemode=survival] add isekai_av
+gamemode adventure @a[tag=isekai_ahora,gamemode=survival]
+gamemode survival @a[tag=isekai_av,tag=!isekai_ahora,gamemode=adventure]
+tag @a[tag=!isekai_ahora] remove isekai_av
 # Hospital: cura. Iglesia: bendicion
 execute at @e[type=marker,tag=isekai_hospital] run effect give @a[distance=..6] regeneration 4 2
 execute at @e[type=marker,tag=isekai_hospital] run effect clear @a[distance=..6] poison
