@@ -14,4 +14,4 @@ function isekai:admin/dice with storage isekai:a r
 function isekai:admin/suelta with storage isekai:a p
 scoreboard players add #i isekai_t 1
 execute if score #i isekai_t matches ..8 run schedule function isekai:admin/carga 40t replace
-execute if score #i isekai_t matches 9.. run say PRUEBA terminada
+execute if score #i isekai_t matches 9.. run function isekai:admin/extra

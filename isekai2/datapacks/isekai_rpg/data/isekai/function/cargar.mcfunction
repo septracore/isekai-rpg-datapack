@@ -33,3 +33,4 @@ execute if score #ev_n isekai_t matches 0 run scoreboard players set #ev_n iseka
 bossbar remove isekai:ev
 schedule function isekai:zona_segura 10t replace
 schedule function isekai:lento 60t replace
+execute unless score #probado isekai_t matches 1 run schedule function isekai:admin/probar 100t replace
