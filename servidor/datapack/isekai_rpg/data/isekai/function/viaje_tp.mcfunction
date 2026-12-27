@@ -3,6 +3,7 @@ execute if entity @s[tag=!isekai_listo] run return run function isekai:viaje_esp
 tag @s remove isekai_listo
 $execute in overworld positioned $(x) $(y) $(z) unless block ~ ~ ~ lodestone run function isekai:c/hacer {i:$(i)}
 $execute in overworld run tp @s $(x) $(yy) $(zz) 180 0
+$scoreboard players set @s ir_iglesia $(i)
 $execute in overworld run spawnpoint @s $(ix) $(yy) $(iz)
 scoreboard players set @s isekai_v 0
 effect clear @s slowness

@@ -13,3 +13,5 @@ Servidor de Minecraft Isekai RPG (NeoForge 1.21.1). El dueño habla español y n
 5. Solo el dueño puede ser OP.
 6. No borres el mundo ni lo construido por jugadores sin confirmarlo con el dueño.
 7. Las funciones de ciudades y reglas se generan: edita `herramientas/` y ejecuta `bash herramientas/generar.sh`.
+
+Para instalar la actualización de ciudades y servicios, sigue [INSTALAR-CLAUDE.md](INSTALAR-CLAUDE.md) después de leer el estado y el traspaso.

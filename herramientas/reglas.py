@@ -144,6 +144,7 @@ execute if entity @s[tag=!isekai_listo] run return run function isekai:viaje_esp
 tag @s remove isekai_listo
 execute in overworld positioned $(x) $(y) $(z) unless block ~ ~ ~ lodestone run function isekai:c/hacer {i:$(i)}
 execute in overworld run tp @s $(x) $(yy) $(zz) 180 0
+scoreboard players set @s ir_iglesia $(i)
 execute in overworld run spawnpoint @s $(ix) $(yy) $(iz)
 scoreboard players set @s isekai_v 0
 effect clear @s slowness
@@ -393,7 +394,7 @@ effect give @e[tag=isekai_ev,distance=..60] glowing 600 0 true''')
 SM=lambda e,x,z:f'execute positioned ~{x} ~ ~{z} positioned over motion_blocking_no_leaves run summon $({e}) ~ ~1 ~ {{Tags:["isekai_ev"],PersistenceRequired:1b}}'
 w("evento_m","\n".join([SM("a",-4,0),SM("a",4,0),SM("a","",-5),SM("b",-6,5),SM("b",6,5)]+["execute if score #ev_o isekai_t matches 2.. run "+SM("c",-3,7),"execute if score #ev_o isekai_t matches 3.. run "+SM("c",3,7),"execute if score #ev_o isekai_t matches 4 run "+SM("j","",9).replace('"isekai_ev"','"isekai_ev","isekai_jefe"').replace("Persis","CustomName:'{\"text\":\"Jefe de la incursión\",\"color\":\"dark_red\"}',Persis")]))
 w("evento_gana",'''
-scoreboard players add @a[distance=..100,tag=socio_aventura] meritos 3
+scoreboard players add @a[distance=..100,tag=socio_aventura,gamemode=!spectator] meritos 3
 give @a[distance=..100] magic_coins:gold_coin 2
 give @a[distance=..100] magic_coins:silver_coin 20
 experience add @a[distance=..100] 200 points
@@ -425,6 +426,7 @@ scoreboard objectives add saldo dummy
 scoreboard objectives add espacios dummy
 scoreboard objectives add salida dummy
 scoreboard objectives add meritos dummy
+scoreboard objectives add ir_iglesia dummy
 scoreboard objectives add dormir minecraft.custom:minecraft.sleep_in_bed
 scoreboard objectives add hogar trigger
 scoreboard objectives add viaje trigger
@@ -439,6 +441,7 @@ gamerule commandModificationBlockLimit 300000
 function isekai:c/datos
 function isekai:c/inicio with storage isekai:c c1
 function isekai:misiones_datos
+function isekai:gremio/cargar
 scoreboard players set #ev isekai_t 0
 scoreboard players set #ev_c isekai_t 0
 scoreboard players add #ev_n isekai_t 0
@@ -523,8 +526,7 @@ execute if entity @s[tag=!isekai_cerca] if entity @e[type=marker,tag=isekai_grem
 execute unless entity @e[type=marker,tag=isekai_pilar,distance=..9] unless entity @e[type=marker,tag=isekai_forja,distance=..9] unless entity @e[type=marker,tag=isekai_gremio,distance=..9] run tag @s remove isekai_cerca
 
 '''+maz+'''# Al volver a una ciudad, vincula su iglesia
-execute if score @s dormir matches 1.. run tag @s remove iglesia_local
-scoreboard players reset @s dormir
+execute if score @s dormir matches 1.. run function isekai:iglesia_dormir
 execute unless entity @e[type=marker,tag=isekai_plaza,distance=..72] run tag @s remove iglesia_local
 execute if entity @s[tag=!iglesia_local] if entity @e[type=marker,tag=isekai_plaza,distance=..60] run function isekai:respawn_ciudad
 execute if entity @s[tag=isekai_en_camp] if entity @e[type=marker,tag=isekai_plaza,distance=..48] run function isekai:respawn_ciudad
@@ -554,6 +556,7 @@ function isekai:viaje_ir''')
 w("respawn_ciudad",'''
 # El jugador revive en la iglesia de la ciudad donde esta
 execute at @e[type=marker,tag=isekai_plaza,distance=..60,limit=1,sort=nearest] run spawnpoint @s ~34 ~ ~-18
+function isekai:iglesia_recordar
 tag @s add iglesia_local
 tag @s remove isekai_en_camp
 tag @s remove isekai_junto''')
@@ -611,7 +614,8 @@ w("servicios", """
 execute positioned ~19 ~5 ~12 positioned ~-5 ~ ~-5 if entity @s[dx=10,dy=4,dz=10] run function isekai:posada/cuarto
 execute if score @s hospedaje matches 1..3 positioned ~19 ~ ~12 if entity @s[distance=..7] run function isekai:posada/pagar
 execute if score @s banco matches 1.. positioned ~-19 ~ ~-12 if entity @s[distance=..7] run function isekai:banco/menu
-execute if score @s gremio matches 1.. positioned ~-19 ~ ~12 if entity @s[distance=..7] run function isekai:gremio/menu
+execute if score @s gremio matches 13..16 run function isekai:gremio/sedes
+execute if score @s gremio matches 1..6 positioned ~-19 ~ ~12 if entity @s[distance=..7] run function isekai:gremio/menu
 """)
 w("posada/cuarto", """
 execute store result score #hoy isekai_t run time query day
@@ -697,16 +701,62 @@ execute store success score #ok isekai_t run item replace entity @s weapon.mainh
 execute if score #ok isekai_t matches 0 run data remove storage isekai:bovedas KEY
 execute if score #ok isekai_t matches 1 run tellraw @s {"text":"Guardado en $(s).","color":"green"}
 """.replace("KEY",key))
+# Cada mesa comprueba estadísticas al consultar el encargo, sin sondeo por tick.
+oficios = [
+    ("artesania", "Artesanía", -9, -9, "crafted:minecraft.lantern", 4, "Fabrica cuatro faroles"),
+    ("herreria", "Herrería", -30, 12, "crafted:minecraft.iron_pickaxe", 2, "Forja dos picos de hierro"),
+    ("cocina", "Cocina", 9, 9, "crafted:minecraft.bread", 8, "Prepara ocho panes"),
+    ("magia", "Magia", -31, -12, "custom:minecraft.enchant_item", 1, "Encanta un objeto en la mesa"),
+]
+objetivos, sedes, directorio = [], [], []
+for i,(oficio,nombre,x,z,criterio,meta,tarea) in enumerate(oficios,3):
+    objetivos.extend([f"scoreboard objectives add of_act{i} minecraft.{criterio}",
+                      f"scoreboard objectives add of_base{i} dummy",
+                      f"scoreboard objectives add of_dia{i} dummy",
+                      f"scoreboard objectives add of_total{i} dummy"])
+    sedes.append(f"execute if score @s gremio matches {i+10} positioned ~{x} ~ ~{z} if entity @s[distance=..5] run function isekai:gremio/{oficio}")
+    directorio.append(f'tellraw @s {{"text":"{nombre} · {tarea} · en su sede usa /trigger gremio set {i+10}","color":"yellow"}}')
+    j("advancement/oficio_"+oficio,imp)
+    w("gremio/"+oficio,f"""
+execute unless entity @s[tag=socio_{oficio}] run return run tellraw @s {{"text":"Inscríbete en el gremio central con /trigger gremio set {i}."}}
+execute unless score #dia isekai_t matches 1.. run return 0
+execute if score @s of_dia{i} = #dia isekai_t run return run tellraw @s {{"text":"Ya cobraste este turno."}}
+scoreboard players add @s of_act{i} 0
+execute unless score @s of_base{i} matches 0.. run scoreboard players operation @s of_base{i} = @s of_act{i}
+scoreboard players operation #avance isekai_t = @s of_act{i}
+scoreboard players operation #avance isekai_t -= @s of_base{i}
+execute if score #avance isekai_t matches ..{meta-1} run return run tellraw @s ["{tarea} · ",{{"score":{{"name":"#avance","objective":"isekai_t"}}}},"/{meta} · Vuelve aquí para cobrar 12 de plata."]
+scoreboard players operation @s of_dia{i} = #dia isekai_t
+scoreboard players reset @s of_base{i}
+scoreboard players add @s of_total{i} 1
+give @s magic_coins:silver_coin 12
+advancement grant @s only isekai:oficio_{oficio}
+tellraw @s ["{nombre} · +12 de plata. Encargos completados ",{{"score":{{"name":"@s","objective":"of_total{i}"}}}}]
+""")
+w("gremio/cargar","\n".join(objetivos))
+w("gremio/sedes","\n".join(sedes))
+w("gremio/oficios","\n".join(directorio))
+logros=[("ciudad","Primer pilar"),("mazmorra","Explorador"),("forja","Primera mejora"),
+        ("diaria","Tres diarias"),("incursion","Defensa victoriosa")]
+logros.extend(("oficio_"+clave,nombre) for clave,nombre,*_ in oficios)
+w("gremio/logros","\n".join(
+    f'execute if entity @s[advancements={{isekai:{clave}=true}}] run tellraw @s {{"text":"✓ {nombre}","color":"green"}}'
+    for clave,nombre in logros))
+w("gremio/emergencia", """
+tellraw @s ["Emergencia en $(n) · Puerta sur · Oleada ",{"score":{"name":"#ev_o","objective":"isekai_t"}},"/4. Viaja gratis desde el pilar. Victoria en la zona: 3 méritos."]
+""")
+
 # El registro es propio. FTB Teams conserva permisos, invitaciones y terrenos.
 grupos=["create","invite","join","kick","leave","allies add","allies remove","allies list"]
 menu=['tellraw @s {"text":"Gremio · /trigger gremio set 2 para registrarte. Oficios adicionales: 3 artesanía, 4 herrería, 5 cocina, 6 magia."}']
 for i,oficio in enumerate(("aventura","artesania","herreria","cocina","magia"),2):
     menu.extend([f"execute if score @s gremio matches {i} run tag @s add socio_{oficio}",
                  f'execute if entity @s[tag=socio_{oficio}] run tellraw @s {{"text":"Miembro de {oficio}","color":"green"}}'])
-menu.extend(["execute unless entity @s[tag=socio_aventura] run return 0",
+menu.extend(["function isekai:gremio/oficios","function isekai:gremio/logros",
+             "execute unless entity @s[tag=socio_aventura] run return 0",
              "scoreboard players add @s meritos 0",
              'tellraw @s ["Méritos ",{"score":{"name":"@s","objective":"meritos"}}]',
-             'execute if score #ev isekai_t matches 1 run tellraw @s {"text":"¡Emergencia! Viaja a la ciudad atacada y defiende la puerta sur.","color":"red"}',
+             'execute if score #ev isekai_t matches 1 run function isekai:gremio/emergencia with storage isekai:e p',
              "function isekai:misiones_lista"])
 for intervalo,nombre in zip(["0..4","5..14","15..34","35..69","70.."],["Novato","Bronce","Plata","Oro","Héroe"]):
     menu.append(f'execute if score @s meritos matches {intervalo} run tellraw @s {{"text":"Rango de aventura · {nombre}","color":"gold"}}')
@@ -748,3 +798,37 @@ for i in range(1,9):
     w(f"admin/obra{i}",f"""execute {checks} run return run function isekai:c/hacer {{i:{i}}}
 tellraw @s {{"text":"Falta cargar parte del terreno. Obra cancelada."}}""")
 w("admin/reconstruir","\n".join(reconstruir+['tellraw @s {"text":"Acércate al pilar de la ciudad."}']))
+
+# La cama de la posada o del campo no sustituye a la iglesia vinculada.
+recordar, volver = [], ["scoreboard players reset @s dormir",
+                        "execute unless score @s ir_iglesia matches 1..8 run scoreboard players set @s ir_iglesia 1"]
+for i in range(1,9):
+    x,y,z=XYZ[str(i)]
+    recordar.append(f"execute positioned {x} {y} {z} if entity @s[distance=..64] run scoreboard players set @s ir_iglesia {i}")
+    volver.append(f"execute if score @s ir_iglesia matches {i} in overworld run spawnpoint @s {x+34} {y+1} {z-18}")
+w("iglesia_recordar","\n".join(recordar))
+w("iglesia_dormir","\n".join(volver))
+
+# Cobertura puntual y reversible. El operador se coloca encima del bloque técnico.
+cubierta = "@e[type=block_display,tag=ir_cubierta,distance=..0.2,limit=1]"
+tecnicos = ("command_block","chain_command_block","repeating_command_block","jigsaw","structure_block")
+w("admin/ocultar", "\n".join([
+    "execute unless entity @s[type=player] run return 0",
+    *[f"execute align xyz positioned ~ ~-1 ~ if block ~ ~ ~ minecraft:{b} run return run function isekai:admin/cubierta" for b in tecnicos],
+    'tellraw @s {"text":"Colócate sobre el bloque técnico."}'
+]))
+w("admin/cubierta",f"execute if entity {cubierta} run return 0\n"+"""
+summon minecraft:block_display ~ ~ ~ {Tags:["ir_cubierta","isekai_c"],block_state:{Name:"minecraft:stone_bricks"},transformation:{translation:[-0.005f,-0.005f,-0.005f],left_rotation:[0f,0f,0f,1f],scale:[1.01f,1.01f,1.01f],right_rotation:[0f,0f,0f,1f]}}
+""")
+w("admin/mostrar",f"execute if entity @s[type=player] align xyz positioned ~ ~-1 ~ run kill {cubierta}")
+
+# Comprobación de solo lectura para la consola, sin invocar la generación.
+pruebas = []
+for i in range(1,9):
+    pruebas.append(f'execute unless data storage isekai:c c{i}.planta run return run say ERROR: falta la paleta {i}')
+for oficio in ("herrero","maga","posadera","cocinera","constructor","aventurero","gremio",
+               "banquero","sanadora","sacerdote","capitan","inmobiliaria","rey"):
+    for extremo in ("buy","sell"):
+        moneda = O if oficio in ("inmobiliaria","rey") and extremo == "buy" else S
+        pruebas.append(f'execute unless data storage isekai:n {oficio}[{{{extremo}:{{id:"{moneda}"}}}}] run return run say ERROR: revisar {oficio} ({extremo})')
+w("admin/verificar","\n".join(pruebas+["say ISEKAI: 8 paletas y 13 catalogos con compraventa cargados."]))

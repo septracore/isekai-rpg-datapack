@@ -12,6 +12,7 @@ scoreboard objectives add saldo dummy
 scoreboard objectives add espacios dummy
 scoreboard objectives add salida dummy
 scoreboard objectives add meritos dummy
+scoreboard objectives add ir_iglesia dummy
 scoreboard objectives add dormir minecraft.custom:minecraft.sleep_in_bed
 scoreboard objectives add hogar trigger
 scoreboard objectives add viaje trigger
@@ -34,6 +35,7 @@ gamerule commandModificationBlockLimit 300000
 function isekai:c/datos
 function isekai:c/inicio with storage isekai:c c1
 function isekai:misiones_datos
+function isekai:gremio/cargar
 scoreboard players set #ev isekai_t 0
 scoreboard players set #ev_c isekai_t 0
 scoreboard players add #ev_n isekai_t 0

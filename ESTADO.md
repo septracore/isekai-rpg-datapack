@@ -120,7 +120,7 @@ La prueba anterior en el servidor corresponde a la versión previa. Falta valida
 las transacciones con componentes de mods, los permisos de FTB y el rendimiento en clientes.
 Consulta cliente/LEEME.txt para precios, controles y comandos. Los méritos de aventura son
 independientes de FTB Ranks. FTB Teams conserva la autoridad de grupos y aliados.
-Los registros de oficio son afiliaciones, sin talleres o misiones propias todavía.
+Artesanía, herrería, cocina y magia ofrecen encargos en los puestos y talleres actuales. Cada oficio paga 12 de plata una vez por turno y concede un logro. El registro central muestra avances y emergencias. Consulta INSTALAR-CLAUDE.md para el despliegue.
 
 ### Instalación y reconstrucción por ciudad
 

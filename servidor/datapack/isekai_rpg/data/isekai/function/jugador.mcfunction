@@ -32,8 +32,7 @@ execute if entity @s[tag=!isekai_junto] if entity @e[type=minecraft:marker,tag=i
 execute unless entity @e[type=minecraft:marker,tag=isekai_campamento,distance=..14] run tag @s remove isekai_junto
 
 # Al volver a una ciudad, vincula su iglesia
-execute if score @s dormir matches 1.. run tag @s remove iglesia_local
-scoreboard players reset @s dormir
+execute if score @s dormir matches 1.. run function isekai:iglesia_dormir
 execute unless entity @e[type=marker,tag=isekai_plaza,distance=..72] run tag @s remove iglesia_local
 execute if entity @s[tag=!iglesia_local] if entity @e[type=marker,tag=isekai_plaza,distance=..60] run function isekai:respawn_ciudad
 execute if entity @s[tag=isekai_en_camp] if entity @e[type=marker,tag=isekai_plaza,distance=..48] run function isekai:respawn_ciudad

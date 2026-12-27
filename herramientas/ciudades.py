@@ -165,6 +165,9 @@ a.f(0,15,-10,0,15,10,"$(tj)_slab"); a.f(-1,1,9,1,4,9,"air"); a.f(0,1,-8,0,1,8,"w
 for z in(0,3,6): a.f(-4,1,z,-2,1,z,"$(d)_stairs[facing=south]"); a.f(2,1,z,4,1,z,"$(d)_stairs[facing=south]")
 a.f(0,8,-4,0,8,-4,"lantern[hanging=true]"); a.f(0,8,4,0,8,4,"lantern[hanging=true]"); a.f(0,16,9,0,20,9,"gold_block"); a.f(-1,19,9,1,19,9,"gold_block")
 a.npc(0,-5,"sacerdote"); a.mk(0,0,"isekai_iglesia"); a.sign(0,6,11,"IGLESIA")
+# Directorios visibles desde los talleres, sin nuevos aldeanos.
+for x,z,nombre,numero in [(-9,-9,"ARTESANÍA",13),(-30,12,"HERRERÍA",14),(9,9,"COCINA",15),(-31,-12,"MAGIA",16)]:
+    ed(x,z).sign(0,3,0,f"{nombre} · /trigger gremio set {numero}")
 L=[]
 for a in E: L+=a.l
 w("edificios",L)

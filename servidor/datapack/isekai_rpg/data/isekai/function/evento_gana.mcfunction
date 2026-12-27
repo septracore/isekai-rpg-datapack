@@ -1,4 +1,4 @@
-scoreboard players add @a[distance=..100,tag=socio_aventura] meritos 3
+scoreboard players add @a[distance=..100,tag=socio_aventura,gamemode=!spectator] meritos 3
 give @a[distance=..100] magic_coins:gold_coin 2
 give @a[distance=..100] magic_coins:silver_coin 20
 experience add @a[distance=..100] 200 points

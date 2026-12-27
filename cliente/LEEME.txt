@@ -118,3 +118,16 @@ ACTUALIZACION DE CIUDADES (cuando el administrador la active)
    El herrero recibe hierro, espadas y picos de hierro y diamantes.
 7. Teclas: tras cerrar el juego abre Teclas.html y selecciona el options.txt de tu version.
    Revisa la lista antes de sustituirlo. Si faltan teclas libres, asigna las pendientes en Controles.
+
+ENCARGOS DE OFICIO
+1. Inscribete en el gremio central con /trigger gremio set y el numero de alta.
+2. Ve a la sede indicada y escribe el comando de encargo ANTES de fabricar.
+   Alta 3 | Puesto de materiales | /trigger gremio set 13 | Fabrica 4 faroles
+   Alta 4 | Herrero              | /trigger gremio set 14 | Fabrica 2 picos de hierro
+   Alta 5 | Puesto de comida     | /trigger gremio set 15 | Fabrica 8 panes
+   Alta 6 | Torre de magia       | /trigger gremio set 16 | Encanta 1 objeto en la mesa
+3. En la misma sede, repite el comando para ver el progreso o cobrar 12 de plata.
+   Puedes cobrar una vez por oficio en cada turno de misiones (72000 ticks).
+   Los pedidos abiertos conservan su avance hasta que cobres.
+4. En el gremio central /trigger gremio muestra los logros conseguidos.
+   Al registrarte como aventurero tambien veras el destino y la oleada de una emergencia.

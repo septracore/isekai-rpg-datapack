@@ -1,0 +1,16 @@
+scoreboard objectives add of_act3 minecraft.crafted:minecraft.lantern
+scoreboard objectives add of_base3 dummy
+scoreboard objectives add of_dia3 dummy
+scoreboard objectives add of_total3 dummy
+scoreboard objectives add of_act4 minecraft.crafted:minecraft.iron_pickaxe
+scoreboard objectives add of_base4 dummy
+scoreboard objectives add of_dia4 dummy
+scoreboard objectives add of_total4 dummy
+scoreboard objectives add of_act5 minecraft.crafted:minecraft.bread
+scoreboard objectives add of_base5 dummy
+scoreboard objectives add of_dia5 dummy
+scoreboard objectives add of_total5 dummy
+scoreboard objectives add of_act6 minecraft.custom:minecraft.enchant_item
+scoreboard objectives add of_base6 dummy
+scoreboard objectives add of_dia6 dummy
+scoreboard objectives add of_total6 dummy

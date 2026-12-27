@@ -1,7 +1,7 @@
 # Isekai RPG
 
 MMORPG isekai para Minecraft 1.21.1 (NeoForge): ciudades por bioma, razas, viajes, forja, misiones diarias, guardias e incursiones.
-Todo el proyecto está aquí.
+**Actualización pendiente de instalación** · [Entrega para Claude](INSTALAR-CLAUDE.md). Para actualizar el servidor existente usa [solo-datapack.zip](solo-datapack.zip). Para los jugadores usa [cliente-cambios.zip](cliente-cambios.zip). Verifica [SHA256SUMS](SHA256SUMS).
 
 | Archivo | Para qué |
 |---|---|
@@ -14,6 +14,6 @@ Todo el proyecto está aquí.
 | `cliente/` | Guía y opciones de los jugadores |
 | `servidor/` | Configuración, libro de misiones y datapack |
 | `herramientas/` | Programas que generan las ciudades y las reglas |
-| `mundo.zip` | Lo mismo que `servidor/`, listo para descomprimir en la raíz del servidor. Lo crea `herramientas/empaquetar.sh` |
+| `mundo.zip` | Datapack y configuraciones de referencia de FTB Quests, FTB Ranks y Simple Login. Lo crea `herramientas/empaquetar.sh` |
 
 Los `.jar` no están incluidos: son de sus autores.

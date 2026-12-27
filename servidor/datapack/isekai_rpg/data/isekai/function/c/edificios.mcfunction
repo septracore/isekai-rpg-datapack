@@ -148,3 +148,7 @@ fill ~32 ~19 ~-11 ~34 ~19 ~-11 gold_block
 execute positioned ~33 ~1 ~-25 run function isekai:c/npc {k:"sacerdote"}
 summon marker ~33 ~1 ~-20 {Tags:["isekai_c","isekai_iglesia"]}
 summon text_display ~33 ~6 ~-9 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"IGLESIA","color":"gold","bold":true}'}
+summon text_display ~-9 ~3 ~-9 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"ARTESANÍA · /trigger gremio set 13","color":"gold","bold":true}'}
+summon text_display ~-30 ~3 ~12 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"HERRERÍA · /trigger gremio set 14","color":"gold","bold":true}'}
+summon text_display ~9 ~3 ~9 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"COCINA · /trigger gremio set 15","color":"gold","bold":true}'}
+summon text_display ~-31 ~3 ~-12 {Tags:["isekai_c"],billboard:"center",alignment:"center",text:'{"text":"MAGIA · /trigger gremio set 16","color":"gold","bold":true}'}

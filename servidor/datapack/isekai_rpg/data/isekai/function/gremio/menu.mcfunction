@@ -9,10 +9,12 @@ execute if score @s gremio matches 5 run tag @s add socio_cocina
 execute if entity @s[tag=socio_cocina] run tellraw @s {"text":"Miembro de cocina","color":"green"}
 execute if score @s gremio matches 6 run tag @s add socio_magia
 execute if entity @s[tag=socio_magia] run tellraw @s {"text":"Miembro de magia","color":"green"}
+function isekai:gremio/oficios
+function isekai:gremio/logros
 execute unless entity @s[tag=socio_aventura] run return 0
 scoreboard players add @s meritos 0
 tellraw @s ["Méritos ",{"score":{"name":"@s","objective":"meritos"}}]
-execute if score #ev isekai_t matches 1 run tellraw @s {"text":"¡Emergencia! Viaja a la ciudad atacada y defiende la puerta sur.","color":"red"}
+execute if score #ev isekai_t matches 1 run function isekai:gremio/emergencia with storage isekai:e p
 function isekai:misiones_lista
 execute if score @s meritos matches 0..4 run tellraw @s {"text":"Rango de aventura · Novato","color":"gold"}
 execute if score @s meritos matches 5..14 run tellraw @s {"text":"Rango de aventura · Bronce","color":"gold"}

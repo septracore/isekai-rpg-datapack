@@ -7,33 +7,47 @@
 <p>Guarda una copia del original antes de sustituirlo. Comprueba los cambios en Opciones → Controles → Asignación de teclas.</p>
 <script>
 function ordenar(texto) {
-  const lineas=texto.split(/\r?\n/), acciones=[], cambios=[], usadas=new Set()
+  const lineas=texto.split(/\r?\n/), acciones=[], cambios=[], usadas=new Map()
   lineas.forEach((fila,i)=>{
     const m=fila.match(/^(key_.+?):(key\.(?:keyboard|mouse)\.[^:]+)(:.*)?$/)
     if(!m)return
     const [,nombre,tecla,mod=""]=m
-    const mochila=/open.*backpack|backpack.*open/i.test(nombre)
-    const prioridad=mochila?0:/^key_key\.[^.]+$/.test(nombre)?1:2
+    // Mantener B para abrir la mochila y respetar las teclas básicas del juego.
+    const prioridad=/open_backpack$|backpack\.open$/i.test(nombre)?0:
+      /^key_key\.[^.]+$/.test(nombre)?1:/ftbchunks|jobsplus|iris/i.test(nombre)?2:3
     acciones.push({i,nombre,tecla,mod,prioridad})
   })
   if(!acciones.length)throw Error("Este archivo no incluye teclas. Guarda los controles desde el juego primero.")
   const pendientes=[]
+  function asignar(a,tecla,mod=""){
+    if(!usadas.has(tecla))usadas.set(tecla,new Set())
+    usadas.get(tecla).add(mod)
+    if(tecla===a.tecla && mod===a.mod)return
+    cambios.push(a.nombre+" → "+tecla+mod)
+    lineas[a.i]=a.nombre+":"+tecla+mod
+  }
   for(const a of acciones.sort((a,b)=>a.prioridad-b.prioridad)){
     const tecla=a.prioridad===0?"key.keyboard.b":a.tecla
-    if(tecla==="key.keyboard.unknown" || usadas.has(tecla)) pendientes.push(a)
-    else asignar(a,tecla)
+    const mods=usadas.get(tecla)
+    if(tecla==="key.keyboard.unknown" || (mods && (!a.mod || mods.has("") || mods.has(a.mod)))) pendientes.push(a)
+    else asignar(a,tecla,a.prioridad===0?"":a.mod)
   }
-  function asignar(a,tecla){
-    usadas.add(tecla)
-    if(tecla===a.tecla && a.prioridad!==0)return
-    cambios.push(a.nombre+" → "+tecla)
-    lineas[a.i]=a.nombre+":"+tecla+(a.prioridad===0?"":a.mod)
-  }
-  const libres="r v g c x z h j n m u i o p k l y comma period minus equal left.bracket right.bracket semicolon apostrophe backslash grave.accent insert home end page.up page.down up down left right keypad.0 keypad.1 keypad.2 keypad.3 keypad.4 keypad.5 keypad.6 keypad.7 keypad.8 keypad.9".split(" ").map(t=>"key.keyboard."+t).filter(t=>!usadas.has(t))
+  const candidatas="r v g c x z h j n m u i o p k l y comma period minus equal left.bracket right.bracket semicolon apostrophe backslash grave.accent insert home end page.up page.down up down left right keypad.0 keypad.1 keypad.2 keypad.3 keypad.4 keypad.5 keypad.6 keypad.7 keypad.8 keypad.9".split(" ")
+  const libres=candidatas.map(t=>"key.keyboard."+t).filter(t=>!usadas.has(t))
+  // En NeoForge, una tecla sin modificador puede dispararse también junto con Shift.
+  // Reservar teclas completas para los atajos con modificadores cuando falte espacio.
+  const numGrupos=Math.max(0,Math.ceil((pendientes.length-libres.length)/2))
+  if(numGrupos>libres.length) throw Error("Faltan teclas libres. Revisa las asignaciones en Controles. No se ha generado un archivo parcial.")
+  const grupos=libres.splice(libres.length-numGrupos)
+  const opciones=libres.map(t=>[t,""])
+  for(const mod of [":SHIFT",":CONTROL",":ALT"])for(const t of grupos)opciones.push([t,mod])
   for(const a of pendientes){
-    if(libres.length)asignar(a,libres.shift())
-    else cambios.push("Sin tecla libre. Revisa "+a.nombre)
+    const preferida=/spell|cast/i.test(a.nombre)?"r":/map/i.test(a.nombre)?"m":/jobs/i.test(a.nombre)?"j":""
+    const indice=opciones.findIndex(([t])=>t==="key.keyboard."+preferida)
+    const [tecla,mod]=opciones.splice(Math.max(0,indice),1)[0]
+    asignar(a,tecla,mod)
   }
+  if(!acciones.some(a=>a.prioridad===0))cambios.push("No se detectó open_backpack. Comprueba que Sophisticated Backpacks esté cargado.")
   return {texto:lineas.join("\n"),informe:cambios.join("\n")||"No se detectaron conflictos."}
 }
 document.querySelector("#archivo").onchange=async e=>{

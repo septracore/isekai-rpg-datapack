@@ -47,3 +47,10 @@
 - Iglesia, alquiler prepago, bóveda, saldo, compraventa, méritos y registro de oficios.
 - Guía de grupos y herramienta local para reasignar conflictos a partir del cliente instalado.
 - Sin mods nuevos. Validación local, pendiente de consola y juego real.
+
+### Preparación para MCServerHost
+
+- Cuatro encargos por estadísticas de fabricación o encantamiento, logros, panel de emergencia y reaparición tras dormir.
+- Cobertura reversible de bloques técnicos y comprobación de catálogos por consola.
+- Paquetes reproducibles separados para servidor y cliente, con sumas SHA-256 y guía de instalación para Claude.
+- No se han añadido mods ni se ha desplegado en el servidor activo.
