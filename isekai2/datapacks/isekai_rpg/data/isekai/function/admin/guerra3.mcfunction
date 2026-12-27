@@ -8,6 +8,6 @@ function isekai:admin/guerra_di {t:"enemigos, guardias, tipo, segundos"}
 execute if score #a isekai_t matches 0 run return run schedule function isekai:admin/guerra2 20t replace
 execute if score #gs isekai_t matches 120.. run say PRUEBA no vencieron a tiempo
 execute if score #gs isekai_t matches 120.. as @e[tag=isekai_ev] run say PRUEBA sobrevive
-execute if score #gs isekai_t matches 120.. as @e[tag=isekai_ev] at @s run tp @s ~ -400 ~
+execute if score #gs isekai_t matches 120.. as @e[tag=isekai_ev] at @s run function isekai:borrar
 execute if score #gs isekai_t matches 120.. run return run schedule function isekai:admin/guerra2 20t replace
 schedule function isekai:admin/guerra3 100t replace

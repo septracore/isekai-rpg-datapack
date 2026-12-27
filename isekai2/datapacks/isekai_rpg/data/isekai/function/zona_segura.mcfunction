@@ -32,6 +32,6 @@ execute at @e[type=marker,tag=isekai_iglesia] run effect give @a[distance=..9] l
 execute at @e[type=marker,tag=isekai_iglesia] run effect give @a[distance=..9] absorption 300 1
 # Campamentos de mazmorra (radio 10)
 execute at @e[type=minecraft:marker,tag=isekai_campamento] run effect give @a[distance=..10] minecraft:resistance 3 4 true
-execute at @e[type=minecraft:marker,tag=isekai_campamento] as @e[type=!#isekai:pacificos,tag=!isekai_npc,distance=..12] if data entity @s PersistenceRequired unless data entity @s Owner unless data entity @s CustomName at @s run tp @s ~ -400 ~
+execute at @e[type=minecraft:marker,tag=isekai_campamento] as @e[type=!#isekai:pacificos,tag=!isekai_npc,distance=..12] if data entity @s PersistenceRequired unless data entity @s Owner unless data entity @s CustomName at @s run function isekai:borrar
 execute as @a at @s run function isekai:jugador
 execute if score #ev isekai_t matches 1 run function isekai:evento

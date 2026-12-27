@@ -14,7 +14,7 @@ scoreboard players set #hora isekai_t 72000
 scoreboard players operation #d isekai_dia /= #hora isekai_t
 scoreboard players add #d isekai_dia 1
 execute unless score #dia isekai_t = #d isekai_dia run function isekai:misiones_dia
-execute if score #ev isekai_t matches 0 as @e[tag=isekai_refuerzo] at @s run tp @s ~ -400 ~
-execute if score #ev isekai_t matches 0 as @e[tag=isekai_ev] at @s run tp @s ~ -400 ~
+execute if score #ev isekai_t matches 0 as @e[tag=isekai_refuerzo] at @s run function isekai:borrar
+execute if score #ev isekai_t matches 0 as @e[tag=isekai_ev] at @s run function isekai:borrar
 execute if score #ev isekai_t matches 0 run scoreboard players remove #ev_n isekai_t 10
 execute if score #ev isekai_t matches 0 if score #ev_n isekai_t matches ..0 run function isekai:evento_empieza
