@@ -1,5 +1,5 @@
 scoreboard players add #gs isekai_t 5
-execute in overworld positioned 75 68 -88 positioned over motion_blocking_no_leaves run function isekai:evento_guardias
+execute in overworld positioned 75 68 -116 positioned over motion_blocking_no_leaves run function isekai:evento_guardias
 execute store result score #a isekai_t if entity @e[tag=isekai_ev]
 execute store result score #b isekai_t if entity @e[type=guardvillagers:guard,tag=isekai_guardia]
 scoreboard players operation #c isekai_t = #gt isekai_t

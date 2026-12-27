@@ -3,7 +3,7 @@ execute unless loaded ~48 ~ ~48 run return 0
 execute unless loaded ~48 ~ ~-48 run return 0
 execute unless loaded ~-48 ~ ~48 run return 0
 execute unless loaded ~-48 ~ ~-48 run return 0
-$execute unless entity @e[type=marker,tag=isekai_v3,distance=..4] run return run function isekai:c/guardias with storage isekai:c c$(i)
+$execute unless entity @e[type=marker,tag=isekai_v4,distance=..4] run return run function isekai:c/guardias with storage isekai:c c$(i)
 $execute unless loaded ~$(r) ~ ~ run return 0
 $execute unless loaded ~-$(r) ~ ~ run return 0
 $execute unless loaded ~ ~ ~$(r) run return 0
