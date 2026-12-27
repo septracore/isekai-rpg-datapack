@@ -1,0 +1,6 @@
+["ECONOMY SETTINGS"]
+	is_decimal_currency = false
+
+["PAY COMMAND"]
+	#Activa /coins pay
+	is_enable_pay_command = true

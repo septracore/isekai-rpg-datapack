@@ -1,0 +1,88 @@
+ISEKAI RPG - COMO ENTRAR (cada jugador, en su PC)
+Paquete actualizado: 27 de diciembre de 2026 (mods y texturas nuevos: hace falta este paquete, el anterior ya no entra)
+
+1. Instala NeoForge 1.21.1 (version 21.1.268)
+   - En TLauncher busca "NeoForge 1.21.1" en la lista de versiones.
+   - Si no aparece: abre neoforge-21.1.268-installer.jar (viene en este paquete, necesita Java 21),
+     elige "Install client" y reinicia TLauncher.
+2. Abre esa version UNA vez, llega al menu y cierra el juego.
+3. Abre la carpeta de ESA version: .minecraft\versions\<nombre de la version>
+   (ejemplo: .minecraft\versions\Isekai). OJO: TLauncher suele leer los mods de ahi,
+   NO de .minecraft\mods. Si el juego abre sin mods, los copiaste en la carpeta equivocada.
+   Si dentro ya hay una carpeta "mods" vieja, borrala o muevela a otro lado.
+4. Copia ahi TODO lo de este paquete: mods, resourcepacks, shaderpacks, config y options.txt.
+5. En los ajustes de TLauncher pon la memoria:
+   - PC patata (8 GB de RAM en total): 4096 MB
+   - PC media o alta (16 GB o mas): 6144 MB
+6. Usa un nombre propio, distinto al de los demas jugadores.
+7. Entra a Multijugador, Agregar servidor: <direccion del servidor>
+   Si sale apagado, entra igual: despierta en un minuto mas o menos.
+
+SI DICE QUE FALTA UN MOD (Jobs+, Arc, UI Lib, mezz_config...)
+- La carpeta mods quedo incompleta o mezclada con una vieja. Borrala entera y copia otra vez
+  la de este paquete. Deben quedar 47 archivos .jar. No descargues versiones sueltas de internet.
+
+SHADER
+- Viene instalado pero APAGADO, para que vaya fluido en PC patata.
+- Dentro del juego: tecla K = encender o apagar. Tecla O = elegir y ajustar.
+- PC media: enciendelo en calidad baja. PC alta: sube la calidad.
+
+TEXTURAS
+- Vienen dos y ya activadas: Faithful 32x (todo mas nitido) y 3D-Remix encima (objetos con relieve).
+- Si el juego conserva las viejas: Opciones, Paquetes de recursos. Deja activas esas dos, 3D-Remix arriba.
+
+SI VA LENTO
+- Baja la distancia de renderizado a 5.
+- Quita los objetos en 3D: Opciones, Paquetes de recursos, 3D-Remix. Si sigue lento, quita tambien Faithful.
+- Cierra el navegador mientras juegas.
+
+CONTRASENA (nuevo)
+- La primera vez escribe en el chat:  /register contrasena contrasena   (la misma dos veces, minimo 8)
+- Las demas veces:                    /login contrasena
+- No uses la misma contrasena de tu correo ni de otras cuentas.
+
+CIUDADES
+- Empiezas en Aurelia, la capital. Todas tienen muralla, guardias, banco, hospital, iglesia, forja,
+  gremio, posada e inmobiliaria. Dentro nadie puede romper ni poner bloques.
+- Alrededor de cada ciudad hay una zona segura amplia: ahi no te hacen dano los monstruos.
+  Solo deja de valer en la ciudad que esta siendo atacada por la horda.
+- Los guardias patrullan, pelean de verdad y reciben refuerzos durante el ataque.
+- Elige tu raza:  /trigger raza   (una sola vez; te da tu ciudad natal)
+    Aurelia: humanos, slimes y otros     Karok: orcos              Solaris: demonios
+    Forjahonda: enanos                   Verdalia: goblins, ogros y lobos
+    Pantanal: hombres lagarto            Sylvaris: elfos           Nivaria: angeles y vampiros
+- Viajar:  acercate al pilar de la plaza y toca la ciudad en el chat (o escribe ahi /trigger viaje)
+  El primer viaje es gratis. Despues cuesta 10 de plata. A la ciudad atacada se viaja gratis.
+  La primera vez que alguien visita una ciudad tarda unos segundos en aparecer.
+- Volver a tu ciudad: /trigger hogar (cada 15 minutos)
+
+COMO GANAR DINERO Y NIVEL
+- Misiones diarias: /trigger misiones  (3 nuevas cada hora de juego)
+- Libro de misiones: 36 misiones en 6 capitulos. Suben tu rango.
+- Incursiones: cada 30 minutos de juego atacan la puerta sur de una ciudad. 4 oleadas y un jefe.
+- Vende botin en el Gremio y cambia monedas en el Banco (50 plata = 1 oro, 50 oro = 1 cristal).
+- Trabajos (Jobs+): tecla J
+
+FORJA
+- En la forja, ten el arma o la armadura en la mano y escribe /trigger forjar  (hasta +10)
+- Cuesta 4 de hierro y plata. Desde +5 pide 2 diamantes. Desde +4 puede fallar.
+
+CASA Y GREMIO
+- Fuera de las ciudades puedes construir donde quieras.
+- Proteger tu casa: abre el mapa (tecla M) y marca los terrenos. O escribe /ftbchunks claim
+- Terrenos y casas: los vende la Inmobiliaria. Parate en el lugar, papel en la mano y agachate.
+  Ese terreno de 16x16 queda a tu nombre: solo tu y los de tu equipo pueden tocarlo.
+  CUIDADO: el plano de casa borra lo que haya en ese terreno de 16x16.
+- Crear gremio: /ftbteams party create NombreDelGremio
+- Mochila: ponla en la ranura Back del panel de Curios y abrela con la tecla B
+
+ORDENAR Y TIRAR COSAS
+- Inventario y cofres: usa los botones de ordenar que salen en la ventana.
+- Bodegas: hay cofres y barriles mejorables (Sophisticated Storage). Con el Controlador unes varios
+  y guardas todo desde un solo lugar.
+- Basura: en el inventario hay un casillero de basura (TrashSlot). Lo que pongas ahi se borra.
+  Solo se puede recuperar lo ultimo que tiraste.
+
+MAZMORRAS
+- Hay torres, barcos, fortalezas y catacumbas por el mundo, con jefes y botin. En la entrada tienes un
+  campamento seguro y punto de regreso.

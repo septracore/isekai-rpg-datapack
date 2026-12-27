@@ -1,0 +1,41 @@
+# Cambios
+
+## 27 de diciembre de 2026 (repositorio único)
+
+- Todo el proyecto pasa a `isekai-rpg-datapack`. `Minecraft` queda solo con los datos privados.
+- `mundo.zip` se crea desde `servidor/`. El servidor no cambió.
+
+## 27 de diciembre de 2026 (traspaso)
+
+- Añadidos `TRASPASO.md`, `PROMPT-CODEX.md` y `herramientas/generar.sh`.
+- Los programas de `herramientas/` ya funcionan desde cualquier carpeta. El servidor no cambió.
+
+## 27 de diciembre de 2026 (segunda tanda)
+
+- 5 mods nuevos: bodegas, basurero (con Balm), guardias y ordenar inventario (solo cliente).
+- Zona segura amplia en cada ciudad, que se anula solo en la ciudad atacada.
+- Guardias reales con refuerzos. Puertas con explanada llana y protegida. Los jefes ya no se curan sin fin.
+- Menús de raza y viaje con botones centrados del mismo ancho.
+- El título de terreno protege el lugar donde está parado el jugador.
+- Texturas: Faithful 32x y 3D-Remix en lugar de Excalibur.
+- Paquete de jugadores con 47 mods y `LEEME.txt` nuevo.
+
+## 27 de diciembre de 2026
+
+- Mundo nuevo `isekai2` con 8 ciudades, una por bioma y raza. El mundo `isekai` queda guardado sin cambios.
+- Cada ciudad: muralla, guardias, banco, hospital, iglesia, forja, gremio, posada, inmobiliaria y pilar de viaje. Aurelia tiene castillo.
+- Viaje entre ciudades (10 de plata, el primero gratis), ciudad natal según la raza, forja hasta +10, misiones diarias, incursiones.
+- Libro de misiones: de 20 a 36 misiones, en 6 capítulos.
+- 7 mods nuevos: muebles, ventanas, techos, lámparas, armas y armaduras, y contraseña al entrar.
+- Ciudades protegidas dos veces: modo aventura y terreno reclamado por el equipo `Ciudades`.
+- Corregido antes de abrir: `/trigger raza` y `/trigger viaje` sin número elegían Aurelia en vez de abrir el menú.
+- Paquete de jugadores con 42 mods y `LEEME.txt` nuevo.
+
+## 26 de diciembre de 2026
+
+- Servidor pasado a NeoForge 1.21.1 con Tensura, magia, misiones, mazmorras, profesiones, gremios, rangos y economía.
+- Mundo nuevo `isekai`, plaza con mercaderes, ciudad inicial y zonas seguras.
+- Campamentos en mazmorras, `/trigger hogar`, compra de terrenos y casas.
+- Mochila en la ranura Back de Curios.
+- Paquete de jugadores regenerado: añadido MezzConfig (36 mods) y corregida la carpeta de instalación en `LEEME.txt`.
+- Creado este repositorio.

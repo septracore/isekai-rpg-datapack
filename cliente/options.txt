@@ -1,0 +1,16 @@
+version:3955
+lang:es_mx
+renderDistance:6
+simulationDistance:5
+entityDistanceScaling:0.5
+graphicsMode:0
+ao:false
+biomeBlendRadius:0
+renderClouds:"false"
+particles:1
+mipmapLevels:2
+entityShadows:false
+maxFps:120
+enableVsync:false
+prioritizeChunkUpdates:0
+resourcePacks:["vanilla","mod_resources","file/Faithful-32x-1.21.1.zip","file/3D-Remix-1.6.3.zip"]

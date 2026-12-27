@@ -1,0 +1,10 @@
+*.jar
+*.zip
+!/mundo.zip
+*.tar.gz
+*.mca
+*.db
+.env
+*.key
+__pycache__/
+DATOS-PRIVADOS.md
