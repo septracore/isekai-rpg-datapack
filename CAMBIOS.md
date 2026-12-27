@@ -1,5 +1,12 @@
 # Cambios
 
+## 27 de diciembre de 2026 (instalación de ciudades y servicios)
+
+- Instalada la entrega de ciudades y servicios (detalle al final de este archivo) y PvP Toggle 1.0.2. Las 8 ciudades se reconstruyeron.
+- Nueva función `admin/obras`: reconstruye las ocho ciudades desde la consola, una por una, y dice el resultado de cada una.
+- Corregido el cartel de las mazmorras: ya no promete reaparecer allí, porque ahora se reaparece en la iglesia.
+- Guía de jugadores y `Teclas.html` añadidas al paquete. Los mods de los jugadores no cambian.
+
 ## 27 de diciembre de 2026 (repositorio único)
 
 - Todo el proyecto pasa a `isekai-rpg-datapack`. `Minecraft` queda solo con los datos privados.
@@ -40,7 +47,7 @@
 - Paquete de jugadores regenerado: añadido MezzConfig (36 mods) y corregida la carpeta de instalación en `LEEME.txt`.
 - Creado este repositorio.
 
-## Ciudades y servicios · pendiente de instalación
+## Ciudades y servicios · instalado
 
 - Se limita la excavación exterior. Paseos, fuente, plantas por bioma y casa propia sin plantilla.
 - Reconstrucción individual con comprobación de carga y alternativa para renovar solo comercios y jigsaws.
@@ -55,7 +62,7 @@
 - Paquetes reproducibles separados para servidor y cliente, con sumas SHA-256 y guía de instalación para Claude.
 - No se han añadido mods ni se ha desplegado en el servidor activo.
 
-### Privacidad y combate · preparada para instalación
+### Privacidad y combate · instalada
 
 - Dos habitaciones por ciudad con renovación explícita, cierre al vencer y armario privado por UUID independiente del banco.
 - Reforma de posadas existentes sin regenerar ciudades. Reemplaza la planta superior.

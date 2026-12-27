@@ -10,7 +10,7 @@
 - Lanzador de los jugadores: TLauncher (`online-mode=false`: los nombres no se verifican, por eso hay contraseña)
 - Único administrador (OP): el dueño. Pidió que nadie más lo sea. Su nombre está en `ops.json` del servidor.
 - Se apaga solo unos 5 minutos después de quedar vacío y despierta al entrar alguien. A veces hay cola para encender.
-- Copia del mundo anterior: `/archive-2026-12-27T023616Z.tar.gz`.
+- Copia del mundo anterior (`isekai`): `/archive-2026-12-27T023616Z.tar.gz`. Copia de `isekai2`: ver "Actualización".
 
 ## Datos privados
 
@@ -113,38 +113,27 @@ Si alguien la olvida, el OP usa `/changepass`. **El dueño debe registrarse ante
 
 Los `.jar`, el mundo, el paquete comprimido, ninguna contraseña y los archivos de configuración que siguen como los crea cada mod.
 
-## Actualización en pruebas, pendiente de instalar en MCServerHost
+## Actualización de ciudades y servicios: instalada
 
-Se mantienen el mundo y las coordenadas. La nueva entrega requiere PvP Toggle 1.0.2 en el servidor. Las 8 ciudades se simularon localmente.
-La prueba anterior en el servidor corresponde a la versión previa. Falta validar el arranque,
-las transacciones con componentes de mods, los permisos de FTB y el rendimiento en clientes.
-Consulta cliente/LEEME.txt para precios, controles y comandos. Los méritos de aventura son
-independientes de FTB Ranks. FTB Teams conserva la autoridad de grupos y aliados.
-Artesanía, herrería, cocina y magia ofrecen encargos en los puestos y talleres actuales. Cada oficio paga 12 de plata una vez por turno y concede un logro. El registro central muestra avances y emergencias. Consulta INSTALAR-CLAUDE.md para el despliegue.
+Instalada el 27 de diciembre de 2026 en el mundo real, revisión `b7d21de`, con PvP Toggle 1.0.2 en `/mods/` (43 mods de servidor).
+Se probó antes en una copia del mundo (`/prueba/isekai2`, se puede borrar cuando el dueño quiera).
 
-### Instalación y reconstrucción por ciudad
+- Copia previa a la instalación: `/archive-2026-12-27T225954Z.tar.gz` (`isekai2`, `config` y `server.properties`). No se ha descargado fuera del servidor.
+- Para volver atrás: detener, apartar `isekai2` y el JAR de PvP Toggle, descomprimir esa copia en la raíz y arrancar.
+- **Comprobado en el servidor real por consola, sin jugadores:** arranque sin errores de funciones, 8 paletas y 13 catálogos, y las 8 ciudades
+  reconstruidas con `function isekai:admin/obras`: 13 mercaderes en Aurelia y 12 en las demás, todos con compra y venta, 8 guardias, pilar y puertas de posada.
+- **Sin probar, hace falta jugar con dos cuentas:** banco, alquiler y armario de posada, encargos y méritos, `/pvp`, reaparición en la iglesia,
+  que Simple Login bloquee `/trigger` antes de `/login`, FPS y aspecto de las ciudades.
+- `admin/obras` cancela si hay alguien conectado. Borra lo que haya dentro de las murallas: el dueño confirmó que nadie guardaba nada allí.
+  Desde ahora puede haber cosas: preguntar antes de repetirla. Para tocar una sola ciudad: `admin/reconstruir`, `admin/posada` o `admin/actualizar`.
+- La consola no muestra el aviso de `admin/obraN` cuando falta terreno por cargar: comprobar siempre el resultado.
 
-1. Sin jugadores, detener el servidor. En File manager archivar y descargar isekai2 y config.
-   Verificar la copia, incluido level.dat, region, data y playerdata. No compartirla.
-2. Probar en una copia aislada con los mismos mods. Sustituir solo isekai2/datapacks/isekai_rpg
-   por servidor/datapack/isekai_rpg, instalar PvP Toggle y su TOML como indica INSTALAR-CLAUDE.md.
-3. Arrancar y revisar Console por errores de funciones. Entrar solo el dueño y viajar al pilar.
-4. Para conservar edificios usar /function isekai:admin/actualizar a menos de 5 bloques.
-   Renueva recetas y sustituye jigsaws de la casa de plantilla por madera. No borra bloques de comandos.
-5. Para reconstruir, comprobar primero que no haya obras personales. Cerca del pilar ejecutar
-   /function isekai:admin/reconstruir una sola vez. Reemplaza el interior y las entradas, incluidos
-   contenedores. Si faltan chunks, se cancela. No usar admin/probar en producción.
-   Comprobar el acceso sur, el altar, cada comercio y el relieve antes de repetir en otra ciudad.
-   Las montañas recortadas en la versión anterior no recuperan su forma original.
-6. Probar con dos cuentas los grupos y el aislamiento de la bóveda. Guardar un objeto barato,
-   reiniciar y retirarlo. Probar estancia al amanecer, muerte y defensa. Medir FPS con F3.
-   Si falla, detener y restaurar desde la copia verificada antes de abrir a jugadores.
-7. Distribuir LEEME.txt y Teclas.html sin reemplazar la dirección privada del paquete real.
+## Privacidad y combate
 
-## Privacidad y combate · pendiente de probar en MCServerHost
+16 habitaciones con puertas y control por UUID, dos por posada. La reserva de 1, 7 o 30 días del mundo caduca al amanecer. El armario personal de 54 espacios
+acompaña al huésped entre ciudades y queda bloqueado sin alojamiento. La bóveda del banco tiene de 540 a 5400 espacios. Nada de esto protege objetos en el suelo
+ni contenedores normales. El operador puede acceder a todo. No cambiar nombres de jugador: con `online-mode=false` el nombre decide la clave.
 
-Usar INSTALAR-CLAUDE.md como guía vigente. Hay 16 habitaciones con puertas y control por UUID, dos por posada. La reserva de 1, 7 o 30 días del mundo caduca al amanecer. El huésped puede ampliar el plazo sin perder lo pagado. Un armario personal de 54 espacios lo acompaña al cambiar de ciudad y queda bloqueado sin alojamiento. La bóveda del banco conserva su clave anterior y sus 540 a 5400 espacios. El almacenamiento privado no protege objetos soltados en el suelo ni contenedores normales. El operador y quien acceda a los archivos del mundo tienen acceso administrativo. Con online-mode=false es esencial verificar que Simple Login bloquea comandos y acciones antes de autenticarse. No cambiar nombres de jugador.
+PvE inicial, PvP por elección de ambos. Los méritos de aventura son independientes de FTB Ranks. FTB Teams conserva los permisos de grupos y aliados.
 
-PvE inicial, PvP por elección de ambos. El ZIP servidor-actualizacion.zip contiene la configuración del nuevo mod y el datapack. El JAR se descarga aparte. Faltan pruebas de dos jugadores, rendimiento y compatibilidad con ataques de mods.
-
-Guías separadas para [jugadores](cliente/LEEME.txt) y [administración](GUIA-ADMIN.md). La guía de jugadores está incluida en cliente-cambios.zip, pendiente de integrar en el paquete privado.
+Guías separadas para [jugadores](cliente/LEEME.txt) y [administración](GUIA-ADMIN.md). Precios, controles y comandos están en la de jugadores.

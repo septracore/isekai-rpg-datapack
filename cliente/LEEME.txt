@@ -17,6 +17,9 @@ y escribe «mochila», «grupo», «banco», «posada» o «PvP».
 4) Abre el juego y elige Multijugador → Agregar servidor.
    Dirección del servidor → <direccion del servidor>
    Usa siempre el mismo nombre para conservar tu personaje y tu bóveda.
+   Si el servidor sale apagado, entra igual. Despierta en un minuto.
+5) En los ajustes de TLauncher pon la memoria en 4096 MB si tu PC tiene
+   8 GB de RAM, o en 6144 MB si tiene 16 GB o más.
 
 2. TUS PRIMEROS CINCO MINUTOS
 

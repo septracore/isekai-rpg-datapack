@@ -1,6 +1,6 @@
 # Mods de Isekai RPG
 
-NeoForge 21.1.268 · Minecraft 1.21.1 · Java 21. Servidor: 42 mods actuales, 43 tras esta entrega. Jugadores: 47 (se excluyen Simple Login y PvP Toggle, se suman 6 de cliente).
+NeoForge 21.1.268 · Minecraft 1.21.1 · Java 21. Servidor: 43 mods. Jugadores: 47 (se excluyen Simple Login y PvP Toggle, se suman 6 de cliente).
 
 Los `.jar` no están en este repositorio: pesan mucho y son de sus autores. Se copian del panel del servidor
 (`/mods` y `/mods/cliente/ISEKAI-RPG/mods`). Las versiones de cliente y servidor deben ser idénticas.
@@ -27,7 +27,7 @@ Los `.jar` no están en este repositorio: pesan mucho y son de sus autores. Se c
 
 Shader: `MakeUp-UltraFast-9.6a.zip` (viene apagado). Texturas: `Faithful-32x-1.21.1.zip` y encima `3D-Remix-1.6.3.zip` (antes Excalibur, retirado).
 
-## Nuevo mod para el servidor · pendiente de instalar
+## PvP Toggle · solo servidor, instalado el 27 de diciembre de 2026
 
 [PvP Toggle 1.0.2](https://modrinth.com/mod/advanced-pvp-toggle/version/EgHuVW8o) · [JAR oficial](https://cdn.modrinth.com/data/HmdQM9Au/versions/EgHuVW8o/pvptoggle-1.0.2.jar) · 2 629 155 bytes.
 Minecraft 1.21.1 y NeoForge 21.1.x. Sin dependencias obligatorias adicionales en servidor. Se usan comandos, sin interfaz opcional. No hace falta instalar nada en los clientes.
