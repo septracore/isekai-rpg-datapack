@@ -1,8 +1,8 @@
-execute if entity @e[tag=isekai_ev,distance=..120] run return run execute as @e[tag=isekai_ev,distance=48..120] run tp @s ~ ~1 ~
+execute if entity @e[tag=isekai_ev,distance=..120] run return run execute as @e[tag=isekai_ev,distance=64..120] run tp @s ~ ~1 ~
 execute if score #ev_o isekai_t matches 4.. run return run function isekai:evento_gana
 scoreboard players add #ev_o isekai_t 1
-title @a[distance=..80] actionbar ["",{"text":"Oleada ","color":"red"},{"score":{"name":"#ev_o","objective":"isekai_t"},"color":"gold"},{"text":" de 4","color":"red"}]
-playsound event.raid.horn hostile @a[distance=..80] ~ ~ ~ 20
+title @a[distance=..100] actionbar ["",{"text":"Oleada ","color":"red"},{"score":{"name":"#ev_o","objective":"isekai_t"},"color":"gold"},{"text":" de 4","color":"red"}]
+playsound event.raid.horn hostile @a[distance=..100] ~ ~ ~ 20
 execute if score #ev_t isekai_t matches 1 run function isekai:evento_m {a:"zombie",b:"skeleton",c:"husk",j:"irons_spellbooks:necromancer"}
 execute if score #ev_t isekai_t matches 2 run function isekai:evento_m {a:"tensura:goblin",b:"tensura:direwolf",c:"tensura:orc",j:"tensura:orc_lord"}
 execute if score #ev_t isekai_t matches 3 run function isekai:evento_m {a:"pillager",b:"vindicator",c:"witch",j:"ravager"}

@@ -1,1 +1,1 @@
-$execute in overworld positioned $(x) $(y) $(z) positioned ~ ~ ~$(e) if loaded ~ ~ ~ positioned over motion_blocking_no_leaves if entity @a[distance=..60,gamemode=!spectator] run function isekai:evento_oleada
+$execute in overworld positioned $(x) $(y) $(z) positioned ~ ~ ~$(e) if loaded ~ ~ ~ positioned over motion_blocking_no_leaves if entity @a[distance=..90,gamemode=!spectator] run function isekai:evento_aqui

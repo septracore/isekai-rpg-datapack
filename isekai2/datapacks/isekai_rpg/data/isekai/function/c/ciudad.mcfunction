@@ -16,11 +16,6 @@ execute positioned ~-33 ~ ~28 run function isekai:c/casa2 with storage isekai:b 
 execute positioned ~21 ~ ~28 run function isekai:c/casa2 with storage isekai:b p
 $place template minecraft:village/$(vt)/houses/$(vt)_small_house_1 ~6 ~ ~25
 execute if data storage isekai:b p{capital:1b} run function isekai:c/capital with storage isekai:b p
-$execute positioned ~$(m) ~ ~$(m) run summon marker ~ ~1 ~ {Tags:["isekai_c","isekai_zona"]}
-$execute positioned ~-$(m) ~ ~$(m) run summon marker ~ ~1 ~ {Tags:["isekai_c","isekai_zona"]}
-$execute positioned ~$(m) ~ ~-$(m) run summon marker ~ ~1 ~ {Tags:["isekai_c","isekai_zona"]}
-$execute positioned ~-$(m) ~ ~-$(m) run summon marker ~ ~1 ~ {Tags:["isekai_c","isekai_zona"]}
-summon iron_golem ~6 ~1 ~8 {Tags:["isekai_c"],PersistenceRequired:1b,CustomName:'{"text":"Gólem guardián"}'}
-summon iron_golem ~-6 ~1 ~-8 {Tags:["isekai_c"],PersistenceRequired:1b,CustomName:'{"text":"Gólem guardián"}'}
+function isekai:c/guardias with storage isekai:b p
 kill @e[type=item,distance=..110]
 setblock ~ ~ ~ lodestone
