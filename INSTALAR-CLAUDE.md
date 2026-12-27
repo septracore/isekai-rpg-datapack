@@ -1,5 +1,7 @@
 # Entrega para Claude · Isekai RPG
 
+Para el uso diario consulta la [guía del administrador](GUIA-ADMIN.md). Distribuye únicamente la [guía del jugador](cliente/LEEME.txt) y Teclas.html con el paquete de cliente.
+
 El dueño quiere actualizar su servidor MCServerHost conservando el mundo y reconstruir las ocho ciudades por separado. Lee primero AGENTS.md, ESTADO.md, TRASPASO.md y MODS.md. Esta entrega se generó en la nube y está pendiente de instalación y de pruebas en Minecraft. Si careces de acceso al panel, informa de ello. Nunca pidas contraseñas en el chat.
 
 ## Qué instalar

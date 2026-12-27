@@ -61,3 +61,7 @@
 - Reforma de posadas existentes sin regenerar ciudades. Reemplaza la planta superior.
 - PvP Toggle 1.0.2 para el servidor, configuración bilateral y primera entrada en PvE. Sin cambios de mods en cliente.
 - Pruebas de geometría, referencias, contratos de privacidad y verificación SHA-512 del mod. Pendiente de probar en Minecraft.
+
+### Guías de uso
+
+Se simplifica cliente/LEEME.txt con ejemplos y botones del gremio. GUIA-ADMIN.md reúne comprobaciones de consola, mantenimiento y ayuda. Sin cambios en los mods ni en el mundo.

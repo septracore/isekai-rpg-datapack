@@ -1,150 +1,155 @@
-ISEKAI RPG - COMO ENTRAR (cada jugador, en su PC)
-Paquete actualizado: 27 de diciembre de 2026 (mods y texturas nuevos: hace falta este paquete, el anterior ya no entra)
+ISEKAI RPG · GUÍA DEL JUGADOR
+Minecraft Java 1.21.1 · NeoForge 21.1.268
 
-1. Instala NeoForge 1.21.1 (version 21.1.268)
-   - En TLauncher busca "NeoForge 1.21.1" en la lista de versiones.
-   - Si no aparece: abre neoforge-21.1.268-installer.jar (viene en este paquete, necesita Java 21),
-     elige "Install client" y reinicia TLauncher.
-2. Abre esa version UNA vez, llega al menu y cierra el juego.
-3. Abre la carpeta de ESA version: .minecraft\versions\<nombre de la version>
-   (ejemplo: .minecraft\versions\Isekai). OJO: TLauncher suele leer los mods de ahi,
-   NO de .minecraft\mods. Si el juego abre sin mods, los copiaste en la carpeta equivocada.
-   Si dentro ya hay una carpeta "mods" vieja, borrala o muevela a otro lado.
-4. Copia ahi TODO lo de este paquete: mods, resourcepacks, shaderpacks, config y options.txt.
-5. En los ajustes de TLauncher pon la memoria:
-   - PC patata (8 GB de RAM en total): 4096 MB
-   - PC media o alta (16 GB o mas): 6144 MB
-6. Usa un nombre propio, distinto al de los demas jugadores.
-7. Entra a Multijugador, Agregar servidor: <direccion del servidor>
-   Si sale apagado, entra igual: despierta en un minuto mas o menos.
+¿Ya puedes entrar? Empieza en el paso 2. Para buscar algo, pulsa Ctrl + F
+y escribe «mochila», «grupo», «banco», «posada» o «PvP».
 
-SI DICE QUE FALTA UN MOD (Jobs+, Arc, UI Lib, mezz_config...)
-- La carpeta mods quedo incompleta o mezclada con una vieja. Borrala entera y copia otra vez
-  la de este paquete. Deben quedar 47 archivos .jar. No descargues versiones sueltas de internet.
+1. INSTALA EL JUEGO UNA VEZ
 
-SHADER
-- Viene instalado pero APAGADO, para que vaya fluido en PC patata.
-- Dentro del juego: tecla K = encender o apagar. Tecla O = elegir y ajustar.
-- PC media: enciendelo en calidad baja. PC alta: sube la calidad.
+1) Pide al administrador el paquete completo ISEKAI-RPG-jugadores.tar.gz.
+   El archivo cliente-cambios.zip solo actualiza la guía y las teclas.
+2) En TLauncher elige NeoForge 1.21.1. Si falta, instala NeoForge 21.1.268
+   con Java 21 y la opción Install client. Abre el juego una vez y ciérralo.
+3) Descomprime el paquete. Copia el contenido de ISEKAI-RPG a la carpeta
+   de tu versión. Por ejemplo, .minecraft\versions\Isekai
+   La carpeta mods debe quedar directamente ahí, con 47 archivos .jar.
+   Guarda antes una copia de tus archivos y evita mezclar versiones.
+4) Abre el juego y elige Multijugador → Agregar servidor.
+   Dirección del servidor → <direccion del servidor>
+   Usa siempre el mismo nombre para conservar tu personaje y tu bóveda.
 
-TEXTURAS
-- Vienen dos y ya activadas: Faithful 32x (todo mas nitido) y 3D-Remix encima (objetos con relieve).
-- Si el juego conserva las viejas: Opciones, Paquetes de recursos. Deja activas esas dos, 3D-Remix arriba.
+2. TUS PRIMEROS CINCO MINUTOS
 
-SI VA LENTO
-- Baja la distancia de renderizado a 5.
-- Quita los objetos en 3D: Opciones, Paquetes de recursos, 3D-Remix. Si sigue lento, quita tambien Faithful.
-- Cierra el navegador mientras juegas.
+Pulsa T para abrir el chat. Escribe una orden y pulsa Enter.
 
-CONTRASENA (nuevo)
-- La primera vez escribe en el chat:  /register contrasena contrasena   (la misma dos veces, minimo 8)
-- Las demas veces:                    /login contrasena
-- No uses la misma contrasena de tu correo ni de otras cuentas.
+• Primera entrada. Sustituye CLAVE por una contraseña propia de 8 caracteres
+  o más. Escríbela dos veces en la misma línea.
+  /register CLAVE CLAVE
+• Cuando el juego vuelva a pedirte la contraseña, escribe /login CLAVE
+  Nunca compartas tu clave ni envíes capturas con ella.
 
-CIUDADES
-- Empiezas en Aurelia, la capital. Todas tienen muralla, guardias, banco, hospital, iglesia, forja,
-  gremio, posada e inmobiliaria. Dentro nadie puede romper ni poner bloques.
-- Alrededor de cada ciudad hay una zona segura amplia: ahi no te hacen dano los monstruos.
-  Solo deja de valer en la ciudad que esta siendo atacada por la horda.
-- Los guardias patrullan, pelean de verdad y reciben refuerzos durante el ataque.
-- Elige tu raza:  /trigger raza   (una sola vez; te da tu ciudad natal)
-    Aurelia: humanos, slimes y otros     Karok: orcos              Solaris: demonios
-    Forjahonda: enanos                   Verdalia: goblins, ogros y lobos
-    Pantanal: hombres lagarto            Sylvaris: elfos           Nivaria: angeles y vampiros
-- Viajar:  acercate al pilar de la plaza y toca la ciudad en el chat (o escribe ahi /trigger viaje)
-  El primer viaje es gratis. Despues cuesta 10 de plata. A la ciudad atacada se viaja gratis.
-  La primera vez que alguien visita una ciudad tarda unos segundos en aparecer.
-- Volver a tu ciudad: /trigger hogar (cada 15 minutos)
+En Aurelia, acércate al pilar de la plaza. Si no aparece el menú, escribe
+/trigger raza. Elige con cuidado. Esta elección fija tu ciudad natal una
+sola vez. Las habilidades de tu personaje se gestionan en el mod Tensura.
 
-COMO GANAR DINERO Y NIVEL
-- Misiones diarias: /trigger misiones  (3 nuevas cada hora de juego)
-- Libro de misiones: 36 misiones en 6 capitulos. Suben tu rango.
-- Incursiones: cada 30 minutos de juego atacan la puerta sur de una ciudad. 4 oleadas y un jefe.
-- Vende botin en el Gremio y cambia monedas en el Banco (50 plata = 1 oro, 50 oro = 1 cristal).
-- Trabajos (Jobs+): tecla J
+Acércate al pilar para viajar y pulsa el destino en el chat. El primer
+viaje y el viaje a una ciudad bajo ataque son gratis. Los demás cuestan
+10 de plata. Para volver a tu ciudad natal usa /trigger hogar cada 15 minutos.
+Al visitar una plaza, la iglesia de esa ciudad será tu punto de reaparición.
 
-FORJA
-- En la forja, ten el arma o la armadura en la mano y escribe /trigger forjar  (hasta +10)
-- Cuesta 4 de hierro y plata. Desde +5 pide 2 diamantes. Desde +4 puede fallar.
+3. EQUIPO, MAGIA Y MOCHILA
 
-CASA Y GREMIO
-- Fuera de las ciudades puedes construir donde quieras.
-- Proteger tu casa: abre el mapa (tecla M) y marca los terrenos. O escribe /ftbchunks claim
-- Terrenos y casas: los vende la Inmobiliaria. Parate en el lugar, papel en la mano y agachate.
-  Ese terreno de 16x16 queda a tu nombre: solo tu y los de tu equipo pueden tocarlo.
-  CUIDADO: el plano de casa borra lo que haya en ese terreno de 16x16.
-- Crear gremio: /ftbteams party create NombreDelGremio
-- Mochila: ponla en la ranura Back del panel de Curios y abrela con la tecla B
+• Mochila. Abre el inventario y el panel de accesorios Curios. Coloca la
+  mochila en Back (espalda). Pulsa B para abrirla.
+• Recetas. En el inventario, busca el objeto en JEI y pulsa sobre él para
+  ver cómo fabricarlo. Prueba con los muebles, ventanas y techos de Macaw’s.
+• Poderes. En Opciones → Controles → Asignación de teclas busca Tensura.
+  Localiza la tecla de habilidades y úsala para consultar las que tienes.
+• Magia. En Iron’s Spells equipa un libro con hechizos, elige uno con la
+  rueda de hechizos y usa la tecla de lanzamiento. Comprueba tu maná.
+• Forja. Lleva el arma o armadura en la mano, ve al herrero y pulsa
+  [FORJAR] en el chat. Lleva plata y 4 lingotes de hierro. Desde +5 pide
+  2 diamantes. A partir de +4 puede fallar. El máximo es +10.
 
-ORDENAR Y TIRAR COSAS
-- Inventario y cofres: usa los botones de ordenar que salen en la ventana.
-- Bodegas: hay cofres y barriles mejorables (Sophisticated Storage). Con el Controlador unes varios
-  y guardas todo desde un solo lugar.
-- Basura: en el inventario hay un casillero de basura (TrashSlot). Lo que pongas ahi se borra.
-  Solo se puede recuperar lo ultimo que tiraste.
+4. MISIONES, GRUPOS Y OFICIOS
 
-MAZMORRAS
-- Hay torres, barcos, fortalezas y catacumbas por el mundo, con jefes y botin. En la entrada tienes un
-  campamento seguro. Con la actualizacion vuelves a la iglesia.
+En el gremio de aventureros, escribe /trigger gremio set 2 para inscribirte.
+Usa /trigger gremio allí para ver tus logros, rango y botones de grupo.
 
-ACTUALIZACION DE CIUDADES (cuando el administrador la active)
-1. Entra en la iglesia de tu ciudad. Al visitar el centro queda vinculada para reaparecer.
-2. En el banco escribe /trigger banco para ver saldo y espacios.
-   /trigger banco set 2 deposita 10 de plata. El 3 retira 10 con la mano libre.
-   El 4 compra 540 espacios por 5 monedas de oro. Empiezas con 540, maximo 5400.
-   Para guardar la pila de tu mano en el espacio 7 usa /trigger banco set 1007.
-   Consulta con /trigger banco set 20007 y retira con la mano vacia usando /trigger banco set 10007.
-   Para otro espacio suma su numero a 1000, 20000 o 10000 respectivamente.
-   Usa el mismo nombre de jugador siempre. Prueba primero con un objeto corriente.
-3. En la planta baja de la posada usa /trigger hospedaje set 1 para pagar 5 de plata
-   hasta el proximo amanecer. El 2 compra 7 dias por 25 y el 3 compra 30 por 90.
-   Son dias del juego. Cada posada tiene dos cuartos individuales. Si esta llena no cobra.
-   /trigger hospedaje set 4 entra a tu cuarto. Dentro, /trigger hospedaje set 5 sale.
-   /trigger hospedaje set 6 consulta la reserva estando en esa posada.
-   Renueva ANTES de vencer con /trigger hospedaje set 11, 12 o 13 (1, 7 o 30 dias).
-   Se suma el plazo a lo que te queda. No hay renovacion automatica.
-   Cuando vence vuelves a recepcion y otro jugador puede alquilar el cuarto.
-   Dentro, guarda en el armario con /trigger hospedaje set 1001. Consulta con 20001
-   y retira con la mano vacia con 10001. Para los espacios 1 a 54 suma el numero
-   a 1000, 20000 o 10000. Solo tu puedes consultar tu armario desde un cuarto pagado.
-   Conservas tus cosas al vencer. Alquila otra vez en cualquier posada para recuperarlas.
-   La boveda del banco es independiente. No dejes objetos tirados ni en barriles comunes.
-4. Ve al gremio de aventureros. Usa /trigger gremio set 2 para inscribirte.
-   Cambia el 2 por 3 para artesania, 4 herreria, 5 cocina o 6 magia. Puedes tener varios.
-   /trigger gremio muestra tu ficha, misiones y botones para preparar los comandos.
-   Cada diaria completada da 1 merito y una defensa victoriosa en la zona da 3.
-   Novato desde 0, Bronce 5, Plata 15, Oro 35, Heroe 70. Este rango no cambia tus terrenos.
-5. Grupo FTB. Cambia Equipo y Jugador por los nombres reales y confirma con Enter.
-   /ftbteams party create Equipo       crear
-   /ftbteams party invite Jugador      invitar
-   /ftbteams party join Equipo         aceptar la invitacion (usa Tab para elegir)
-   /ftbteams party kick Jugador        expulsar
-   /ftbteams party leave               salir
-   /ftbteams party allies add Jugador  aceptar como aliado sin sumarlo al equipo
-   /ftbteams party allies remove Jugador   retirar alianza
-   /ftbteams party allies list         consultar aliados
-   Algunas acciones requieren permisos del equipo. Revisa la confianza antes de compartir terrenos.
-6. Para vender, abre el comercio y busca filas con monedas a la derecha.
-   El herrero recibe hierro, espadas y picos de hierro y diamantes.
-7. Teclas: tras cerrar el juego abre Teclas.html y selecciona el options.txt de tu version.
-   Revisa la lista antes de sustituirlo. Si faltan teclas libres, asigna las pendientes en Controles.
+Para jugar con un amigo, ambos deben estar registrados.
+1) Pulsa [Crear], añade el nombre del grupo y confirma con Enter.
+2) Pulsa [Invitar], añade el nombre del jugador y confirma.
+3) Tu amigo pulsa [Unirse], elige el grupo con Tab y confirma.
+4) [Salir] te retira del grupo. [Expulsar] retira a otro miembro si tienes
+   permiso. [Aliar] permite añadir un aliado sin incorporarlo al grupo.
+   Usa [Quitar alianza] para retirarlo. FTB Teams gestiona estos permisos.
 
-ENCARGOS DE OFICIO
-1. Inscribete en el gremio central con /trigger gremio set y el numero de alta.
-2. Ve a la sede indicada y escribe el comando de encargo ANTES de fabricar.
-   Alta 3 | Puesto de materiales | /trigger gremio set 13 | Fabrica 4 faroles
-   Alta 4 | Herrero              | /trigger gremio set 14 | Fabrica 2 picos de hierro
-   Alta 5 | Puesto de comida     | /trigger gremio set 15 | Fabrica 8 panes
-   Alta 6 | Torre de magia       | /trigger gremio set 16 | Encanta 1 objeto en la mesa
-3. En la misma sede, repite el comando para ver el progreso o cobrar 12 de plata.
-   Puedes cobrar una vez por oficio en cada turno de misiones (72000 ticks).
-   Los pedidos abiertos conservan su avance hasta que cobres.
-4. En el gremio central /trigger gremio muestra los logros conseguidos.
-   Al registrarte como aventurero tambien veras el destino y la oleada de una emergencia.
+Escribe /trigger misiones para ver tus tres tareas del día. Completarlas
+te da monedas. Si estás inscrito, cada tarea suma 1 mérito y una defensa
+victoriosa en la zona del ataque suma 3. El rango de aventura va de
+Novato a Héroe. Para las misiones de historia, consulta el libro de FTB Quests.
 
-COMBATE ENTRE JUGADORES
-- Empiezas en PvE. Usa /pvp status para verificar tu estado.
-- /pvp on activa el combate con otros jugadores que tambien lo hayan elegido.
-- /pvp off vuelve a PvE. Las protecciones de ciudad y equipo se siguen aplicando.
-- /pvp block Jugador y /pvp unblock Jugador gestionan excepciones.
-- PvE no impide el dano ambiental, de monstruos o trampas.
+Jobs+ permite elegir profesión desde su menú (tecla habitual J).
+También puedes aceptar encargos de la ciudad. Ejemplo para herrería.
+1) En el gremio escribe /trigger gremio set 4 para inscribirte.
+2) Junto al herrero escribe /trigger gremio set 14 ANTES de fabricar.
+3) Fabrica dos picos de hierro. Vuelve y repite la orden para cobrar 12 platas.
+
+Para los demás encargos cambia el número final.
+Oficio       Alta   Encargo   Dónde ir             Qué hacer
+Artesanía      3       13     Materiales           Fabricar 4 faroles
+Cocina         5       15     Comida               Fabricar 8 panes
+Magia          6       16     Torre de magia       Encantar 1 objeto en la mesa
+
+5. COMERCIO Y BANCO
+
+Habla con el comerciante. Si las monedas están a la izquierda, tú pagas.
+Si están a la derecha, tú vendes. El banquero cambia 50 platas por 1 oro
+y 50 oros por 1 cristal.
+
+En el banco escribe /trigger banco para consultar saldo y espacio.
+Para cada acción escribe /trigger banco set seguido del número.
+
+  2   Depositar 10 de plata         3   Retirar 10 con la mano vacía
+  4   Comprar 540 espacios por 5 oros. Empiezas con 540 y puedes tener 5400.
+
+Prueba el espacio 1 con un objeto sencillo.
+1) Sostén el objeto y escribe /trigger banco set 1001 para guardarlo.
+2) Consulta su contenido con /trigger banco set 20001
+3) Deja la mano vacía y retíralo con /trigger banco set 10001
+
+Para otro espacio, suma su número a 1000 para guardar, a 20000 para
+consultar o a 10000 para retirar. Por ejemplo, el espacio 7 usa 1007,
+20007 y 10007. Los demás jugadores no pueden consultar tu bóveda.
+
+6. DORMIR EN UNA POSADA
+
+Ve a recepción. Cada posada tiene dos habitaciones individuales.
+Para una noche escribe /trigger hospedaje set 1
+Cambia el último número para elegir otro plazo o renovar.
+
+Duración del juego     Precio en plata    Alquilar    Renovar
+Hasta el amanecer             5               1          11
+7 días                       25               2          12
+30 días                      90               3          13
+
+/trigger hospedaje set 4    Entrar a tu habitación
+/trigger hospedaje set 5    Salir a recepción
+/trigger hospedaje set 6    Consultar cuándo vence el alquiler
+
+Renueva antes del vencimiento. El tiempo se añade al que ya pagaste.
+Si vence, pierdes el acceso. Si está llena, la posada no te cobra.
+
+Tu armario privado tiene 54 espacios. Dentro del cuarto usa los números
+del banco, pero cambia banco por hospedaje. Para guardar en el espacio 1
+usa /trigger hospedaje set 1001. Consulta con 20001 y retira con 10001.
+Al volver a alquilar en cualquier posada recuperas el acceso a tus cosas.
+Los objetos tirados o dejados en barriles comunes quedan fuera del armario.
+
+7. CASA, EXPLORACIÓN Y COMBATE
+
+• Terrenos. Fuera de la ciudad, abre el mapa de FTB Chunks (normalmente M)
+  y revisa qué parcelas están libres. Para usar un título de la inmobiliaria,
+  sostén el papel y agáchate en la parcela elegida. Protege 16 × 16 bloques.
+  Cuidado con los planos de casa. Reemplazan lo construido en esa parcela.
+• Bodegas. Sophisticated Storage permite mejorar cofres y barriles. Con un
+  controlador puedes acceder a varios desde un punto. Revisa los permisos
+  de tu equipo. TrashSlot elimina objetos que arrastres a su casilla.
+• Mazmorras. Explora torres, barcos y catacumbas. Usa el campamento de la
+  entrada para descansar. Si mueres, reapareces en la iglesia vinculada.
+• Incursión. Lee el aviso, viaja a la ciudad atacada y defiende la puerta
+  sur junto a los guardias. Hay cuatro oleadas y un jefe.
+• PvE. Empiezas protegido del combate entre jugadores. Los monstruos y
+  el entorno siguen siendo peligrosos. Usa /pvp status para comprobarlo.
+• PvP. Ambos jugadores deben usar /pvp on para luchar. Usa /pvp off para
+  volver a PvE. Siguen vigentes las protecciones de la ciudad y del equipo.
+
+8. SI ALGO FALLA
+
+• ¿Una tecla no responde? Busca el mod en Controles. Si hay conflictos,
+  cierra el juego, abre Teclas.html, elige el options.txt de tu versión y
+  revisa los cambios. Guarda el original antes de reemplazarlo.
+• ¿Va lento? Apaga los shaders de Iris, baja la distancia de renderizado a
+  5 y desactiva 3D Remix. Sodium y los mods de rendimiento actúan solos.
+• ¿No entra? Revisa que uses la versión indicada y el paquete completo.
+  Si necesitas ayuda, comparte el mensaje de error sin datos privados.

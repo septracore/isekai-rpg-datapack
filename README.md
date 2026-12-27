@@ -1,5 +1,7 @@
 # Isekai RPG
 
+**[Guía del jugador](cliente/LEEME.txt)** · **[Guía del administrador](GUIA-ADMIN.md)**
+
 MMORPG isekai para Minecraft 1.21.1 (NeoForge): ciudades por bioma, razas, viajes, forja, misiones diarias, guardias e incursiones.
 **Actualización pendiente de instalación** · [Entrega para Claude](INSTALAR-CLAUDE.md). Para actualizar el servidor existente usa [servidor-actualizacion.zip](servidor-actualizacion.zip) y el nuevo mod de servidor [PvP Toggle](MODS.md). Para los jugadores usa [cliente-cambios.zip](cliente-cambios.zip). Verifica [SHA256SUMS](SHA256SUMS).
 
