@@ -1,0 +1,2 @@
+tag @s add isekai_cerca
+tellraw @s ["",{"text":"\n== Forja ==\n","color":"gold","bold":true},{"text":"Pon en tu mano un arma o armadura y toca aquí: ","color":"yellow"},{"text":"[FORJAR]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger forjar set 1"}},{"text":"\nCada nivel la hace más fuerte, hasta +10. Pide 4 de hierro (desde +5: 2 diamantes) y plata. Desde +4 puede fallar.","color":"gray"}]

@@ -1,0 +1,10 @@
+tellraw @s {"text":"\n== Elige la ciudad de tu raza (gratis, una sola vez) ==","color":"light_purple","bold":true}
+tellraw @s {"text":"Ahí revivirás y volverás con /trigger hogar","color":"gray"}
+tellraw @s ["",{"text":"[Aurelia]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 1"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Humanos, slimes y otras razas","color":"gray"}]
+tellraw @s ["",{"text":"[Karok]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 2"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Orcos","color":"gray"}]
+tellraw @s ["",{"text":"[Solaris]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 3"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Demonios","color":"gray"}]
+tellraw @s ["",{"text":"[Forjahonda]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 4"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Enanos","color":"gray"}]
+tellraw @s ["",{"text":"[Verdalia]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 5"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Goblins, ogros y lobos","color":"gray"}]
+tellraw @s ["",{"text":"[Pantanal]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 6"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Hombres lagarto","color":"gray"}]
+tellraw @s ["",{"text":"[Sylvaris]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 7"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Elfos","color":"gray"}]
+tellraw @s ["",{"text":"[Nivaria]","color":"gold","clickEvent":{"action":"run_command","value":"/trigger raza set 8"},"hoverEvent":{"action":"show_text","contents":"Tócalo para elegir"}},{"text":" Ángeles y vampiros","color":"gray"}]

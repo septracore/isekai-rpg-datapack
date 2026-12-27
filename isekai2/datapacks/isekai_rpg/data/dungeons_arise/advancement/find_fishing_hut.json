@@ -1,0 +1,1 @@
+{"parent":"minecraft:adventure/root","display":{"icon":{"id":"minecraft:fishing_rod"},"title":"Cabaña de Pesca","description":"Encuentra la cabaña de pesca"},"criteria":{"found":{"trigger":"minecraft:location","conditions":{"player":[{"condition":"minecraft:entity_properties","entity":"this","predicate":{"location":{"structures":"dungeons_arise:fishing_hut"}}}]}}}}
