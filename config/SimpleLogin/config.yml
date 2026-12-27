@@ -1,0 +1,52 @@
+repeat-message-seconds: 3
+enable-blindness-effect: true
+kick-timeout-seconds: 300
+session-length: 7
+2fa-allowed: true
+2fa-confirm-timeout: 300
+min-password-length: 8
+delacc-confirm-timeout: 30
+block-chat-before-login: true
+
+message:
+  register: "§eCrea tu contraseña: /register contraseña contraseña §7(la misma dos veces, mínimo 8 letras)"
+  register_mismatch: "§cLas dos contraseñas no son iguales."
+  register_success: "§aListo, tu cuenta está creada. ¡Bienvenido a Isekai RPG!"
+  already_registered: "§cYa tienes cuenta. Usa /login contraseña"
+  not_registered: "§cTodavía no tienes cuenta. Usa /register contraseña contraseña"
+  too_short: "§cLa contraseña debe tener al menos 8 letras o números."
+  login: "§eEscribe tu contraseña: /login contraseña"
+  login_success: "§aEntraste. ¡Buena aventura!"
+  login_fail: "§cContraseña incorrecta."
+  already_loggedin: "§eYa habías entrado."
+  too_many_attempts: "§cDemasiados intentos. Vuelve a entrar."
+  timeout: "§cPasaron %seconds% segundos sin poner la contraseña."
+  must_login_chat: "§cPon tu contraseña antes de escribir en el chat."
+  2faprompt: "§7Opcional: más seguridad con /enable2fa"
+  2faenabled: "§cUsa: /login contraseña código"
+  2falogin_success: "§aEntraste. La próxima vez no hará falta el código."
+  2fainvalid_format: "§cEl código tiene 6 números."
+  2fainvalid_code: "§cCódigo incorrecto."
+  2fa_already_enabled: "§cYa tienes activado el código."
+  2fa_not_enabled: "§cNo tienes activado el código."
+  2fa_enabled: "§aAgrega esta clave a Google Authenticator:"
+  2fa_disabled: "§aCódigo desactivado. Solo pedirá tu contraseña."
+  2fa_not_allowed: "§cEl código no está permitido en este servidor."
+  2fa_confirm_prompt: "§aAbre tu app y escribe /2faconfirm código antes de %seconds% segundos."
+  2fa_confirm_expired: "§cSe acabó el tiempo. Usa /enable2fa otra vez."
+  2fa_confirm_success: "§aCódigo activado en tu cuenta."
+  2fa_confirm_usage: "§cUsa: /2faconfirm código"
+  2fa_no_pending: "§cPrimero usa /enable2fa"
+  2fa_already_pending: "§eYa empezaste. Busca la clave en tu chat."
+  account_deleted_success: "§aTu cuenta fue borrada."
+  account_delete_cancelled: "§cBorrado cancelado."
+  account_delete_2fa_confirm_usage: "§cUsa: /delacc confirm código"
+  account_delete_no2fa_confirm_usage: "§cUsa: /delacc confirm contraseña"
+  account_delete_2fa_confirm_prompt: "§aPara borrar tu cuenta escribe /delacc confirm código antes de %seconds% segundos."
+  account_delete_no2fa_confirm_prompt: "§aPara borrar tu cuenta escribe /delacc confirm contraseña antes de %seconds% segundos."
+  account_delete_fail: "§cNo se pudo borrar tu cuenta."
+  account_delete_expired: "§cSe acabó el tiempo. Usa /delacc otra vez."
+  account_delete_invalid_2fa: "§cCódigo incorrecto. Borrado cancelado."
+  account_delete_no_pending: "§cPrimero usa /delacc"
+  account_delete_no_password: "§cTu cuenta no tiene contraseña."
+  account_delete_wrong_password: "§cContraseña incorrecta. Borrado cancelado."
