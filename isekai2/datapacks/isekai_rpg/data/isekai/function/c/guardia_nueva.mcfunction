@@ -1,4 +1,4 @@
-$summon guardvillagers:guard ~ ~ ~ {Tags:["isekai_c","isekai_guardia","isekai_nueva","$(t)"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",CustomName:'{"text":"Guardia","color":"aqua"}',attributes:[{id:"minecraft:generic.max_health",base:80d},{id:"minecraft:generic.follow_range",base:48d},{id:"minecraft:generic.attack_damage",base:5d}],Health:80f}
+$summon guardvillagers:guard ~ ~ ~ {Tags:["isekai_c","isekai_guardia","isekai_nueva","$(t)"],PersistenceRequired:1b,DeathLootTable:"minecraft:empty",CustomName:'{"text":"Guardia","color":"aqua"}',attributes:[{id:"minecraft:generic.max_health",base:100d},{id:"minecraft:generic.follow_range",base:48d},{id:"minecraft:generic.attack_damage",base:5d}],Health:100f}
 item replace entity @e[type=guardvillagers:guard,tag=isekai_guardia,tag=isekai_nueva,limit=1,sort=nearest] weapon.mainhand with iron_sword[unbreakable={}]
 item replace entity @e[type=guardvillagers:guard,tag=isekai_guardia,tag=isekai_nueva,limit=1,sort=nearest] weapon.offhand with shield[unbreakable={}]
 item replace entity @e[type=guardvillagers:guard,tag=isekai_guardia,tag=isekai_nueva,limit=1,sort=nearest] armor.head with iron_helmet[unbreakable={}]
