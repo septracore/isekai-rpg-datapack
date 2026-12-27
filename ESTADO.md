@@ -112,3 +112,31 @@ Si alguien la olvida, el OP usa `/changepass`. **El dueño debe registrarse ante
 ## Qué no está en este repositorio
 
 Los `.jar`, el mundo, el paquete comprimido, ninguna contraseña y los archivos de configuración que siguen como los crea cada mod.
+
+## Actualización en pruebas, pendiente de instalar en MCServerHost
+
+Se mantienen mundo, coordenadas y mods. Las 8 ciudades se simularon localmente.
+La prueba anterior en el servidor corresponde a la versión previa. Falta validar el arranque,
+las transacciones con componentes de mods, los permisos de FTB y el rendimiento en clientes.
+Consulta cliente/LEEME.txt para precios, controles y comandos. Los méritos de aventura son
+independientes de FTB Ranks. FTB Teams conserva la autoridad de grupos y aliados.
+Los registros de oficio son afiliaciones, sin talleres o misiones propias todavía.
+
+### Instalación y reconstrucción por ciudad
+
+1. Sin jugadores, detener el servidor. En File manager archivar y descargar isekai2 y config.
+   Verificar la copia, incluido level.dat, region, data y playerdata. No compartirla.
+2. Probar en una copia aislada con los mismos mods. Sustituir solo isekai2/datapacks/isekai_rpg
+   por servidor/datapack/isekai_rpg. El zip completo incluye también configuraciones.
+3. Arrancar y revisar Console por errores de funciones. Entrar solo el dueño y viajar al pilar.
+4. Para conservar edificios usar /function isekai:admin/actualizar a menos de 5 bloques.
+   Renueva recetas y sustituye jigsaws de la casa de plantilla por madera. No borra bloques de comandos.
+5. Para reconstruir, comprobar primero que no haya obras personales. Cerca del pilar ejecutar
+   /function isekai:admin/reconstruir una sola vez. Reemplaza el interior y las entradas, incluidos
+   contenedores. Si faltan chunks, se cancela. No usar admin/probar en producción.
+   Comprobar el acceso sur, el altar, cada comercio y el relieve antes de repetir en otra ciudad.
+   Las montañas recortadas en la versión anterior no recuperan su forma original.
+6. Probar con dos cuentas los grupos y el aislamiento de la bóveda. Guardar un objeto barato,
+   reiniciar y retirarlo. Probar estancia al amanecer, muerte y defensa. Medir FPS con F3.
+   Si falla, detener y restaurar desde la copia verificada antes de abrir a jugadores.
+7. Distribuir LEEME.txt y Teclas.html sin reemplazar la dirección privada del paquete real.

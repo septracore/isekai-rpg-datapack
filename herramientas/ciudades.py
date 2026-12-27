@@ -26,6 +26,13 @@ for z in(-5,5):
     a.f(-2,1,z,-2,4,z,l); a.f(2,1,z,2,4,z,l)
     d="north" if z<0 else "south"; q=z+(1 if z>0 else -1)
     a.s(2,3,q,f"wall_torch[facing={d}]"); a.s(-2,3,q,f"wall_torch[facing={d}]")
+# Aleros de madera, maceteros y celosías a ambos lados de la entrada
+for z in (-6,6):
+    a.f(-4,4,z,4,4,z,"$(d)_slab[type=top]")
+    for x in (-4,4):
+        a.s(x,1,z,"$(d)_planks")
+        a.s(x,2,z,"potted_$(flor)")
+        a.s(x,3,z,"lantern[hanging=true]")
 a.s(0,4,0,"lantern[hanging=true]"); w("base",a.l)
 # --- tejados (se llaman a la altura del techo) ---
 a=B()
@@ -59,16 +66,14 @@ for i in range(5): a.f(-4+i,18+i,-4+i,4-i,18+i,4-i,"$(rb)")
 a.s(0,17,0,"lantern[hanging=true]"); a.f(0,6,-3,0,8,-3,C+"_stained_glass_pane"); a.f(0,6,3,0,8,3,C+"_stained_glass_pane"); w("torre",a.l)
 # --- terreno ---
 w("capa",["fill ~-$(a) ~$(y) ~-$(a) ~$(a) ~$(y) ~$(a) $(q)"])
-w("suelo",["# Allana el terreno: escalones suaves hacia afuera","scoreboard players set #y isekai_t 45","function isekai:c/suelo_alto","scoreboard players set #y isekai_t -10","function isekai:c/suelo_bajo",
+w("suelo",["# Allana solo el interior de la muralla","scoreboard players set #y isekai_t 30","function isekai:c/suelo_alto","scoreboard players set #y isekai_t -10","function isekai:c/suelo_bajo",
 "fill ~-$(r) ~-3 ~-$(r) ~$(r) ~-1 ~$(r) dirt","fill ~-$(r) ~ ~-$(r) ~$(r) ~ ~$(r) $(gr)"])
-def cap(cond,step,rep,q,nm):
+def cap(cond,step,q,nm):
     w(nm,["execute store result score #a isekai_t run data get storage isekai:b p.r",
-    "scoreboard players operation #k isekai_t = #y isekai_t",*(["scoreboard players set #n1 isekai_t -1","scoreboard players operation #k isekai_t *= #n1 isekai_t"] if nm=="suelo_bajo" else []),
-    "execute if score #k isekai_t matches 11.. run scoreboard players set #k isekai_t 10","scoreboard players operation #a isekai_t += #k isekai_t",
     f'data modify storage isekai:b k set value {{a:0,y:0,q:"{q}"}}',
     "execute store result storage isekai:b k.a int 1 run scoreboard players get #a isekai_t","execute store result storage isekai:b k.y int 1 run scoreboard players get #y isekai_t",
     "function isekai:c/capa with storage isekai:b k",f"scoreboard players {step} #y isekai_t 1",f"execute if score #y isekai_t matches {cond} run function isekai:c/{nm}"])
-cap("1..","remove","", "air","suelo_alto"); cap("..0","add","","dirt replace #minecraft:replaceable","suelo_bajo")
+cap("1..","remove","air","suelo_alto"); cap("..0","add","dirt replace #minecraft:replaceable","suelo_bajo")
 # --- muralla: r exterior, q interior ---
 a=B(); L=a.l
 for s1,s2 in(("~-$(r)","~-$(q)"),("~$(q)","~$(r)")):
@@ -107,6 +112,29 @@ for k in(16,26,36):
     for x,z in((k,5),(-k,5),(k,-5),(-k,-5),(5,k),(-5,k),(5,-k),(-5,-k)):
         a.f(x,1,z,x,3,z,"$(d)_fence"); a.s(x,4,z,"lantern")
 for x,z in((36,36),(30,36),(-38,-37),(-20,-37),(20,-37),(38,-37),(-30,37),(-10,37),(14,37)): a.l.append(f"place feature $(t) {c(x)} ~1 {c(z)}")
+# Cuatro paseos cubiertos junto a los ejes principales.
+for sx in (-1,1):
+    for sz in (-1,1):
+        x,z=sx*9,sz*16
+        a.f(x-3,0,z-1,x+3,0,z+1,G)
+        for dx in (-3,3):
+            a.f(x+dx,1,z,x+dx,3,z,l)
+            a.s(x+dx,4,z,"$(rb)")
+            a.s(x+dx,5,z,"lantern")
+        a.f(x-2,4,z,x+2,4,z,"$(d)_slab[type=top]")
+        for dx in (-2,2):
+            a.s(x+dx,1,z,W)
+            a.s(x+dx,2,z,"potted_$(flor)")
+        a.f(x-1,1,z,x+1,1,z,"$(d)_stairs[facing="+("south" if sz>0 else "north")+"]")
+        a.s(x,3,z,"lantern[hanging=true]")
+# Un jardín con fuente baja al sur.
+for x in (31,):
+    a.f(x-3,0,25,x+3,0,31,G)
+    a.f(x-2,1,26,x+2,1,30,W)
+    a.f(x-1,1,27,x+1,1,29,"water")
+    a.s(x,1,28,W)
+    a.s(x,2,28,S)
+    a.s(x,3,28,"sea_lantern")
 w("plaza",a.l)
 # --- edificios unicos ---
 E=[]
@@ -141,31 +169,48 @@ L=[]
 for a in E: L+=a.l
 w("edificios",L)
 # --- ciudad completa ---
-a=B(); a.l+=["# Construye o repara una ciudad. Centro = bloque del pilar",'kill @e[tag=isekai_c,distance=..110]',"kill @e[type=item,distance=..110]","function isekai:c/suelo"+P,"function isekai:c/muro"+P,"function isekai:c/plaza"+P,"function isekai:c/edificios"+P]
+a=B(); a.l+=["# Construye o repara una ciudad. Centro = bloque del pilar",'kill @e[tag=isekai_c,distance=..110]',"function isekai:c/suelo"+P,"function isekai:c/muro"+P,"function isekai:c/plaza"+P,"function isekai:c/edificios"+P]
 for x,z,n in((-9,-28,"casa"),(-21,-28,"casa2"),(-33,-28,"casa"),(9,-28,"casa2"),(21,-28,"casa"),(-9,28,"casa2"),(-21,28,"casa"),(-33,28,"casa2"),(21,28,"casa2")): a.fn(x,z,n)
-a.l.append("place template minecraft:village/$(vt)/houses/$(vt)_small_house_1 ~6 ~ ~25")
+a.fn(9,28,"casa")
 a.l+=["execute if data storage isekai:b p{capital:1b} run function isekai:c/capital"+P]
-a.l+=["function isekai:c/guardias"+P,"kill @e[type=item,distance=..110]","setblock ~ ~ ~ lodestone"]
+# Vegetación sobre la superficie existente, sin talar ni modificar la altura.
+orlas=[]
+for lado in (-1,1):
+    for t in (-33,-25,-18,-12,12,18,25,33):
+        for margen in (5,8):
+            dist=("~-" if lado<0 else "~")+"$(r)"
+            for origen,delta in [(f"{dist} ~ {c(t)}",f"{c(lado*margen)} ~ ~"),
+                                 (f"{c(t)} ~ {dist}",f"~ ~ {c(lado*margen)}")]:
+                if lado==1 and abs(t)<16 and origen.endswith(dist): continue
+                orlas.append(f"execute positioned {origen} positioned {delta} if loaded ~ ~ ~ positioned over motion_blocking_no_leaves if block ~ ~-1 ~ $(gr) if block ~ ~ ~ air run setblock ~ ~ ~ $(planta) keep")
+w("orla",orlas)
+a.l+=["function isekai:c/guardias"+P,"function isekai:c/orla"+P,"setblock ~ ~ ~ lodestone"]
 w("ciudad",a.l)
 # --- guardias: 2 por puerta. Son criaturas del mod Guard Villagers que pelean ---
 GD="@e[type=guardvillagers:guard,tag=isekai_guardia"
 L=["# Puestos de guardia. Tambien actualiza las ciudades hechas antes de este cambio","kill @e[type=marker,tag=isekai_zona,distance=..110]","kill @e[type=armor_stand,tag=isekai_g,distance=..110]","kill @e[type=iron_golem,tag=isekai_c,distance=..110]","kill @e[type=marker,tag=isekai_puesto,distance=..110]","kill @e[type=marker,tag=isekai_v3,distance=..110]","kill @e[type=marker,tag=isekai_v4,distance=..110]",f"execute as {GD},distance=..110] at @s run function isekai:borrar"]
-for n,q in(("s","~ ~ ~$(r)"),("n","~ ~ ~-$(r)"),("e","~$(r) ~ ~"),("o","~-$(r) ~ ~")): L.append('execute positioned %s run function isekai:c/entrada_%s {gr:"$(gr)",f:"$(f)"}'%(q,n))
+for n,q in(("s","~ ~ ~$(r)"),("n","~ ~ ~-$(r)"),("e","~$(r) ~ ~"),("o","~-$(r) ~ ~")): L.append('execute positioned %s run function isekai:c/entrada_%s {gr:"$(gr)",f:"$(f)",flor:"$(flor)",d:"$(d)",w:"$(w)"}'%(q,n))
 for x,z,u,v in((4,0,0,1),(-4,0,0,1),(4,0,0,-1),(-4,0,0,-1),(0,4,1,0),(0,-4,1,0),(0,4,-1,0),(0,-4,-1,0)):
     f=lambda a,d: f"~{a or ''}" if not d else ("~$(r)" if d>0 else "~-$(r)")
     L.append(f"execute positioned {f(x,u)} ~1 {f(z,v)} positioned ~{3*u or ''} ~ ~{3*v or ''} run function isekai:c/puesto")
 L.append('summon marker ~ ~ ~ {Tags:["isekai_c","isekai_v4"]}')
 w("guardias",L)
 def explanada(n,D,H,alto,eje,sg):
-    # Entrada llana de D bloques de fondo; las orillas suben o bajan de uno en uno
+    # Entrada llana de D bloques de fondo; no despejar la ladera vecina
     def caja(h,y1,y2,d1,d2,b):
         p=lambda x,z: (f"~{x}",f"~{sg*z}") if eje=="z" else (f"~{sg*z}",f"~{x}")
         (x1,z1),(x2,z2)=p(-h,d1),p(h,d2); return f"fill {x1} ~{y1} {z1} {x2} ~{y2} {z2} {b}"
     L=["# Entrada de la ciudad. El origen es la cara exterior de la puerta"]
-    L+=[caja(H+i,i+1,i+1,1,D+i,"air") for i in range(alto)]
-    L+=[caja(H+i,-i,-i,1,D+i,"dirt replace #minecraft:replaceable") for i in range(1,9)]
+    L+=[caja(H,i+1,i+1,1,D,"air") for i in range(min(alto,8))]
+    L+=[caja(H,-i,-i,1,D,"dirt replace #minecraft:replaceable") for i in range(1,9)]
     L+=[caja(H,0,0,1,D,"$(gr)"),caja(3,0,0,1,D,"$(f)")]
     if D>10: L+=[l for x in(-H+1,H-1) for z in(3,D-2) for l in(f"fill ~{x} ~1 ~{z} ~{x} ~3 ~{z} spruce_fence",f"setblock ~{x} ~4 ~{z} lantern")]
+    # Jardines a los lados del camino. No invaden el corredor de guardias.
+    for side in (-1,1):
+        for depth in range(3,D,7):
+            x,z=side*(H-2),sg*depth
+            if eje=="x": x,z=z,x
+            L.extend([f"setblock ~{x} ~1 ~{z} $(w)",f"setblock ~{x} ~2 ~{z} potted_$(flor)"])
     w(n,L)
 explanada("entrada_s",27,14,14,"z",1); explanada("entrada_n",5,7,12,"z",-1); explanada("entrada_e",5,7,12,"x",1); explanada("entrada_o",5,7,12,"x",-1)
 w("puesto",['summon marker ~ ~ ~ {Tags:["isekai_c","isekai_puesto"]}','function isekai:c/guardia_nueva {t:"isekai_fijo"}'])

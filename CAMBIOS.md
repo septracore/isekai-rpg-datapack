@@ -39,3 +39,11 @@
 - Mochila en la ranura Back de Curios.
 - Paquete de jugadores regenerado: añadido MezzConfig (36 mods) y corregida la carpeta de instalación en `LEEME.txt`.
 - Creado este repositorio.
+
+## Ciudades y servicios · pendiente de instalación
+
+- Se limita la excavación exterior. Paseos, fuente, plantas por bioma y casa propia sin plantilla.
+- Reconstrucción individual con comprobación de carga y alternativa para renovar solo comercios y jigsaws.
+- Iglesia, alquiler prepago, bóveda, saldo, compraventa, méritos y registro de oficios.
+- Guía de grupos y herramienta local para reasignar conflictos a partir del cliente instalado.
+- Sin mods nuevos. Validación local, pendiente de consola y juego real.

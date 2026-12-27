@@ -115,3 +115,65 @@ $place feature $(t) ~38 ~1 ~-37
 $place feature $(t) ~-30 ~1 ~37
 $place feature $(t) ~-10 ~1 ~37
 $place feature $(t) ~14 ~1 ~37
+$fill ~-12 ~ ~-17 ~-6 ~ ~-15 $(g)
+$fill ~-12 ~1 ~-16 ~-12 ~3 ~-16 $(l)
+$setblock ~-12 ~4 ~-16 $(rb)
+setblock ~-12 ~5 ~-16 lantern
+$fill ~-6 ~1 ~-16 ~-6 ~3 ~-16 $(l)
+$setblock ~-6 ~4 ~-16 $(rb)
+setblock ~-6 ~5 ~-16 lantern
+$fill ~-11 ~4 ~-16 ~-7 ~4 ~-16 $(d)_slab[type=top]
+$setblock ~-11 ~1 ~-16 $(w)
+$setblock ~-11 ~2 ~-16 potted_$(flor)
+$setblock ~-7 ~1 ~-16 $(w)
+$setblock ~-7 ~2 ~-16 potted_$(flor)
+$fill ~-10 ~1 ~-16 ~-8 ~1 ~-16 $(d)_stairs[facing=north]
+setblock ~-9 ~3 ~-16 lantern[hanging=true]
+$fill ~-12 ~ ~15 ~-6 ~ ~17 $(g)
+$fill ~-12 ~1 ~16 ~-12 ~3 ~16 $(l)
+$setblock ~-12 ~4 ~16 $(rb)
+setblock ~-12 ~5 ~16 lantern
+$fill ~-6 ~1 ~16 ~-6 ~3 ~16 $(l)
+$setblock ~-6 ~4 ~16 $(rb)
+setblock ~-6 ~5 ~16 lantern
+$fill ~-11 ~4 ~16 ~-7 ~4 ~16 $(d)_slab[type=top]
+$setblock ~-11 ~1 ~16 $(w)
+$setblock ~-11 ~2 ~16 potted_$(flor)
+$setblock ~-7 ~1 ~16 $(w)
+$setblock ~-7 ~2 ~16 potted_$(flor)
+$fill ~-10 ~1 ~16 ~-8 ~1 ~16 $(d)_stairs[facing=south]
+setblock ~-9 ~3 ~16 lantern[hanging=true]
+$fill ~6 ~ ~-17 ~12 ~ ~-15 $(g)
+$fill ~6 ~1 ~-16 ~6 ~3 ~-16 $(l)
+$setblock ~6 ~4 ~-16 $(rb)
+setblock ~6 ~5 ~-16 lantern
+$fill ~12 ~1 ~-16 ~12 ~3 ~-16 $(l)
+$setblock ~12 ~4 ~-16 $(rb)
+setblock ~12 ~5 ~-16 lantern
+$fill ~7 ~4 ~-16 ~11 ~4 ~-16 $(d)_slab[type=top]
+$setblock ~7 ~1 ~-16 $(w)
+$setblock ~7 ~2 ~-16 potted_$(flor)
+$setblock ~11 ~1 ~-16 $(w)
+$setblock ~11 ~2 ~-16 potted_$(flor)
+$fill ~8 ~1 ~-16 ~10 ~1 ~-16 $(d)_stairs[facing=north]
+setblock ~9 ~3 ~-16 lantern[hanging=true]
+$fill ~6 ~ ~15 ~12 ~ ~17 $(g)
+$fill ~6 ~1 ~16 ~6 ~3 ~16 $(l)
+$setblock ~6 ~4 ~16 $(rb)
+setblock ~6 ~5 ~16 lantern
+$fill ~12 ~1 ~16 ~12 ~3 ~16 $(l)
+$setblock ~12 ~4 ~16 $(rb)
+setblock ~12 ~5 ~16 lantern
+$fill ~7 ~4 ~16 ~11 ~4 ~16 $(d)_slab[type=top]
+$setblock ~7 ~1 ~16 $(w)
+$setblock ~7 ~2 ~16 potted_$(flor)
+$setblock ~11 ~1 ~16 $(w)
+$setblock ~11 ~2 ~16 potted_$(flor)
+$fill ~8 ~1 ~16 ~10 ~1 ~16 $(d)_stairs[facing=south]
+setblock ~9 ~3 ~16 lantern[hanging=true]
+$fill ~28 ~ ~25 ~34 ~ ~31 $(g)
+$fill ~29 ~1 ~26 ~33 ~1 ~30 $(w)
+fill ~30 ~1 ~27 ~32 ~1 ~29 water
+$setblock ~31 ~1 ~28 $(w)
+$setblock ~31 ~2 ~28 $(s)
+setblock ~31 ~3 ~28 sea_lantern

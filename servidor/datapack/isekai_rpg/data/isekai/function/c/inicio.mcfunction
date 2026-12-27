@@ -1,1 +1,1 @@
-$setworldspawn $(x) $(yy) $(zz)
+$setworldspawn $(ix) $(yy) $(iz)

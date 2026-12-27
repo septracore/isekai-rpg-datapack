@@ -85,4 +85,36 @@ ORDENAR Y TIRAR COSAS
 
 MAZMORRAS
 - Hay torres, barcos, fortalezas y catacumbas por el mundo, con jefes y botin. En la entrada tienes un
-  campamento seguro y punto de regreso.
+  campamento seguro. Con la actualizacion vuelves a la iglesia.
+
+ACTUALIZACION DE CIUDADES (cuando el administrador la active)
+1. Entra en la iglesia de tu ciudad. Al visitar el centro queda vinculada para reaparecer.
+2. En el banco escribe /trigger banco para ver saldo y espacios.
+   /trigger banco set 2 deposita 10 de plata. El 3 retira 10 con la mano libre.
+   El 4 compra 540 espacios por 5 monedas de oro. Empiezas con 540, maximo 5400.
+   Para guardar la pila de tu mano en el espacio 7 usa /trigger banco set 1007.
+   Consulta con /trigger banco set 20007 y retira con la mano vacia usando /trigger banco set 10007.
+   Para otro espacio suma su numero a 1000, 20000 o 10000 respectivamente.
+   Usa el mismo nombre de jugador siempre. Prueba primero con un objeto corriente.
+3. En la planta baja de la posada usa /trigger hospedaje set 1 para pagar 5 de plata
+   hasta el proximo amanecer. El 2 compra 7 dias por 25 y el 3 compra 30 por 90.
+   Son dias del juego compartidos entre posadas. No se renueva automaticamente.
+4. Ve al gremio de aventureros. Usa /trigger gremio set 2 para inscribirte.
+   Cambia el 2 por 3 para artesania, 4 herreria, 5 cocina o 6 magia. Puedes tener varios.
+   /trigger gremio muestra tu ficha, misiones y botones para preparar los comandos.
+   Cada diaria completada da 1 merito y una defensa victoriosa en la zona da 3.
+   Novato desde 0, Bronce 5, Plata 15, Oro 35, Heroe 70. Este rango no cambia tus terrenos.
+5. Grupo FTB. Cambia Equipo y Jugador por los nombres reales y confirma con Enter.
+   /ftbteams party create Equipo       crear
+   /ftbteams party invite Jugador      invitar
+   /ftbteams party join Equipo         aceptar la invitacion (usa Tab para elegir)
+   /ftbteams party kick Jugador        expulsar
+   /ftbteams party leave               salir
+   /ftbteams party allies add Jugador  aceptar como aliado sin sumarlo al equipo
+   /ftbteams party allies remove Jugador   retirar alianza
+   /ftbteams party allies list         consultar aliados
+   Algunas acciones requieren permisos del equipo. Revisa la confianza antes de compartir terrenos.
+6. Para vender, abre el comercio y busca filas con monedas a la derecha.
+   El herrero recibe hierro, espadas y picos de hierro y diamantes.
+7. Teclas: tras cerrar el juego abre Teclas.html y selecciona el options.txt de tu version.
+   Revisa la lista antes de sustituirlo. Si faltan teclas libres, asigna las pendientes en Controles.

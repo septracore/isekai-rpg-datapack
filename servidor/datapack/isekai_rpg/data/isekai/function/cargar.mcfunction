@@ -5,6 +5,14 @@ scoreboard objectives add isekai_v dummy
 scoreboard objectives add isekai_casa dummy
 scoreboard objectives add isekai_dia dummy
 scoreboard objectives add isekai_hechas dummy
+scoreboard objectives add banco trigger
+scoreboard objectives add hospedaje trigger
+scoreboard objectives add gremio trigger
+scoreboard objectives add saldo dummy
+scoreboard objectives add espacios dummy
+scoreboard objectives add salida dummy
+scoreboard objectives add meritos dummy
+scoreboard objectives add dormir minecraft.custom:minecraft.sleep_in_bed
 scoreboard objectives add hogar trigger
 scoreboard objectives add viaje trigger
 scoreboard objectives add raza trigger
@@ -20,7 +28,7 @@ scoreboard objectives add isekai_b3 dummy
 scoreboard objectives add isekai_h3 dummy
 scoreboard objectives add isekai_p3 dummy
 gamerule sendCommandFeedback false
-gamerule spawnRadius 2
+gamerule spawnRadius 0
 gamerule mobGriefing false
 gamerule commandModificationBlockLimit 300000
 function isekai:c/datos

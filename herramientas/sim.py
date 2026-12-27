@@ -24,6 +24,7 @@ def run(fn,p,o):
         cmd(l,p,o)
 def cmd(l,p,o):
     N[0]+=1; t=l.split()
+    if " positioned over " in l: return  # El simulador no tiene un mapa de alturas natural
     if l.startswith("execute positioned"):
         o=tuple(co(t[2+i],o[i]) for i in range(3)); i=l.index(" run ")+5; return cmd(l[i:],p,o)
     if l.startswith("execute if data") : 
@@ -70,6 +71,6 @@ def iso(name,s=4):
 for i in map(int,sys.argv[1:]):
     V.clear();N[0]=0;vol[0]=0;st.clear(); p=dict(PAL[i]); r_=p.pop("r_"); 
     # r = radio, el tejado usa $(r)_stairs -> aviso si choca
-    p["tj"]=r_
+    p.update(planta={0:"oxeye_daisy",2:"short_grass",3:"dead_bush"}[i],tj=r_,d={0:"spruce",2:"acacia",3:"birch"}[i],flor={0:"dandelion",2:"acacia_sapling",3:"cactus"}[i])
     run("c/ciudad",p,(0,0,0)); print(p["n"],len(V),"bloques",N[0],"comandos",vol[0],"volumen",[ (o,l.split('k:')[1]) for o,l in st["npc"]])
     iso(f"/tmp/ciudad{i}.png")

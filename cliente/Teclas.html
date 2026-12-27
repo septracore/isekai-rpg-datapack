@@ -1,0 +1,49 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Teclas · Isekai RPG</title>
+<style>body{font:18px system-ui;background:#122428;color:#eff5eb;margin:6% auto;padding:1em;max-width:44em}a,h1{color:#ffd485}pre{white-space:pre-wrap;font-size:14px}</style>
+<h1>Teclas de Isekai RPG</h1>
+<p>Abre el juego con los mods, entra en Controles y ciérralo. Elige el options.txt de esa versión. Todo se procesa en tu PC.</p>
+<input id="archivo" type="file" accept=".txt">
+<pre id="lista"></pre><a id="salida" hidden download="options.txt">Descargar options.txt</a>
+<p>Guarda una copia del original antes de sustituirlo. Comprueba los cambios en Opciones → Controles → Asignación de teclas.</p>
+<script>
+function ordenar(texto) {
+  const lineas=texto.split(/\r?\n/), acciones=[], cambios=[], usadas=new Set()
+  lineas.forEach((fila,i)=>{
+    const m=fila.match(/^(key_.+?):(key\.(?:keyboard|mouse)\.[^:]+)(:.*)?$/)
+    if(!m)return
+    const [,nombre,tecla,mod=""]=m
+    const mochila=/open.*backpack|backpack.*open/i.test(nombre)
+    const prioridad=mochila?0:/^key_key\.[^.]+$/.test(nombre)?1:2
+    acciones.push({i,nombre,tecla,mod,prioridad})
+  })
+  if(!acciones.length)throw Error("Este archivo no incluye teclas. Guarda los controles desde el juego primero.")
+  const pendientes=[]
+  for(const a of acciones.sort((a,b)=>a.prioridad-b.prioridad)){
+    const tecla=a.prioridad===0?"key.keyboard.b":a.tecla
+    if(tecla==="key.keyboard.unknown" || usadas.has(tecla)) pendientes.push(a)
+    else asignar(a,tecla)
+  }
+  function asignar(a,tecla){
+    usadas.add(tecla)
+    if(tecla===a.tecla && a.prioridad!==0)return
+    cambios.push(a.nombre+" → "+tecla)
+    lineas[a.i]=a.nombre+":"+tecla+(a.prioridad===0?"":a.mod)
+  }
+  const libres="r v g c x z h j n m u i o p k l y comma period minus equal left.bracket right.bracket semicolon apostrophe backslash grave.accent insert home end page.up page.down up down left right keypad.0 keypad.1 keypad.2 keypad.3 keypad.4 keypad.5 keypad.6 keypad.7 keypad.8 keypad.9".split(" ").map(t=>"key.keyboard."+t).filter(t=>!usadas.has(t))
+  for(const a of pendientes){
+    if(libres.length)asignar(a,libres.shift())
+    else cambios.push("Sin tecla libre. Revisa "+a.nombre)
+  }
+  return {texto:lineas.join("\n"),informe:cambios.join("\n")||"No se detectaron conflictos."}
+}
+document.querySelector("#archivo").onchange=async e=>{
+  const enlace=document.querySelector("#salida"), lista=document.querySelector("#lista")
+  enlace.hidden=true
+  try{
+    const resultado=ordenar(await e.target.files[0].text())
+    lista.textContent=resultado.informe
+    enlace.href=URL.createObjectURL(new Blob([resultado.texto],{type:"text/plain"}))
+    enlace.hidden=false
+  }catch(error){lista.textContent=error.message}
+}
+</script></html>

@@ -11,7 +11,9 @@ def j(n,o):
 XYZ=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"lugares.json")))
 def city(i,n,cap,**k):
     x,y,z=XYZ[str(i)]; r=62 if cap else 42
-    d=dict(i=i,x=x,y=y,z=z,yy=y+1,zz=z+6,r=r,q=r-2,m=34 if cap else 22,k=r+11,K2=2*r+22,S=160 if cap else 130,e=r+17,n=n,**k)
+    flor=("dandelion","acacia_sapling","cactus","spruce_sapling","fern","red_mushroom","pink_tulip","white_tulip")[i-1]
+    planta=("oxeye_daisy","short_grass","dead_bush","fern","lily_of_the_valley","blue_orchid","pink_tulip","snow")[i-1]
+    d=dict(planta=planta,flor=flor,ix=x+34,iz=z-18,i=i,x=x,y=y,z=z,yy=y+1,zz=z+6,r=r,q=r-2,m=34 if cap else 22,k=r+11,K2=2*r+22,S=160 if cap else 130,e=r+17,n=n,**k)
     if cap: d["capital"]="1b"
     return f"data modify storage isekai:c c{i} set value {{"+",".join(f"{a}:{v}" if isinstance(v,int) or v=='1b' else f'{a}:"{v}"' for a,v in d.items())+"}"
 C=[city(1,"Aurelia",1,w="stone_bricks",s="stone_brick_wall",b="calcite",l="dark_oak_log",p="spruce_planks",d="spruce",rt="a",tj="dark_oak",rb="dark_oak_planks",c="blue",f="polished_andesite",g="stone_bricks",gr="grass_block",vt="plains",vv="plains",t="fancy_oak"),
@@ -32,7 +34,7 @@ def T(k,rows): return "\n".join(f'function isekai:c/t {{k:"{k}",b:"{b}",n:{n},s:
 def buy(k,s): 
     r=[]
     for it in s.split():
-        q,i,cn=(it.split(",")+["1"])[:3]; r.append((S if q[0]!="o" else O,int(q.strip("o")),i,int(cn)))
+        q,i,cn=(it.split(",")+["1"])[:3]; r.append((S if q[0]!="o" else O,(int(q.strip("o"))*2 if k in ("herrero","rey","capitan","maga","aventurero") else (int(q.strip("o"))*3+1)//2),i,int(cn)))
     return T(k,r)
 def sell(k,s):
     r=[]
@@ -54,6 +56,22 @@ buy("rey","o10,beacon o6,netherite_scrap o15,elytra o3,diamond_block o2,enchanti
 lore=lambda n,col,ls:'"minecraft:enchantment_glint_override":true,"minecraft:custom_name":\'{"text":"%s","color":"%s","italic":false}\',"minecraft:lore":[%s]'%(n,col,",".join("'{\"text\":\"%s\",\"color\":\"gray\",\"italic\":false}'"%l for l in ls))
 def pap(t,g,n,col,*ls): return f'data modify storage isekai:n inmobiliaria append value {{maxUses:999999,rewardExp:0b,buy:{{id:"{O}",count:{g}}},sell:{{id:"minecraft:paper",count:1,components:{{"minecraft:custom_data":{{isekai:"{t}"}},{lore(n,col,ls)}}}}}}}'
 tr+=[pap("terreno",3,"Título de Terreno","gold","Tenlo en la mano y agáchate: +1 terreno (16x16)"),pap("casa",5,"Plano de Casa Pequeña","aqua","En un terreno libre, tenlo en la mano y agáchate","Reemplaza todo lo que haya en ese terreno (16x16)"),pap("casa_grande",12,"Plano de Casa Grande","light_purple","En un terreno libre, tenlo en la mano y agáchate","Reemplaza todo lo que haya en ese terreno (16x16)")]
+# Recompra por oficio. Los lotes de materiales pagan menos que su coste.
+for oficio,productos in {
+    "herrero":"iron_ingot,4,3 iron_sword,1,2 iron_pickaxe,1,3 diamond,1,12",
+    "maga":"lapis_lazuli,12,3 ender_pearl,2,4",
+    "posadera":"white_wool,8,2 honey_bottle,3,2",
+    "cocinera":"wheat,12,1 potato,16,1 cooked_beef,8,2",
+    "constructor":"stone_bricks,32,1 oak_log,16,1",
+    "aventurero":"leather,8,2 feather,16,1",
+    "sanadora":"honey_bottle,3,2 glistering_melon_slice,4,2",
+    "sacerdote":"candle,8,2 amethyst_shard,12,2",
+    "capitan":"arrow,16,2 shield,1,2",
+    "rey":"diamond_block,1,48",
+    "inmobiliaria":"bricks,32,2 glass,32,2"
+}.items():
+    tr.append(sell(oficio,productos))
+tr.append(buy("gremio","5,torch,16 6,bread,6"))
 w("c/datos","\n".join(["# Ciudades, mercaderes y precios. Se lee al encender el servidor"]+C+[npc]+tr))
 w("c/t",'data modify storage isekai:n $(k) append value {buy:{id:"$(b)",count:$(n)},sell:{id:"$(s)",count:$(c)},maxUses:999999,rewardExp:0b}')
 w("c/npc",'''
@@ -68,7 +86,7 @@ w("c/revisar",'''
 # Construye la ciudad si falta y hay alguien cerca
 execute in overworld if loaded $(x) $(y) $(z) positioned $(x) $(y) $(z) if entity @a[distance=..100] unless block ~ ~ ~ lodestone run function isekai:c/falta {i:$(i),k:$(k)}
 execute in overworld if loaded $(x) $(y) $(z) positioned $(x) $(y) $(z) if entity @a[distance=..100] if block ~ ~ ~ lodestone run function isekai:c/guardias_ver with storage isekai:c c$(i)''')
-w("c/inicio","setworldspawn $(x) $(yy) $(zz)")
+w("c/inicio","setworldspawn $(ix) $(yy) $(iz)")
 w("c/falta",'''
 execute unless loaded ~48 ~ ~48 run return 0
 execute unless loaded ~48 ~ ~-48 run return 0
@@ -126,7 +144,7 @@ execute if entity @s[tag=!isekai_listo] run return run function isekai:viaje_esp
 tag @s remove isekai_listo
 execute in overworld positioned $(x) $(y) $(z) unless block ~ ~ ~ lodestone run function isekai:c/hacer {i:$(i)}
 execute in overworld run tp @s $(x) $(yy) $(zz) 180 0
-execute if score @s isekai_casa matches $(i) in overworld run spawnpoint @s $(x) $(yy) $(zz)
+execute in overworld run spawnpoint @s $(ix) $(yy) $(iz)
 scoreboard players set @s isekai_v 0
 effect clear @s slowness
 effect clear @s blindness
@@ -279,6 +297,7 @@ execute if score #p isekai_t matches $(n).. run function isekai:misiones_ok with
 w("misiones_ok",'''
 scoreboard players set @s isekai_h$(h) 1
 scoreboard players add @s isekai_hechas 1
+execute if entity @s[tag=socio_aventura] run scoreboard players add @s meritos 1
 give @s magic_coins:silver_coin $(g)
 experience add @s 40 points
 playsound entity.player.levelup player @s
@@ -374,6 +393,7 @@ effect give @e[tag=isekai_ev,distance=..60] glowing 600 0 true''')
 SM=lambda e,x,z:f'execute positioned ~{x} ~ ~{z} positioned over motion_blocking_no_leaves run summon $({e}) ~ ~1 ~ {{Tags:["isekai_ev"],PersistenceRequired:1b}}'
 w("evento_m","\n".join([SM("a",-4,0),SM("a",4,0),SM("a","",-5),SM("b",-6,5),SM("b",6,5)]+["execute if score #ev_o isekai_t matches 2.. run "+SM("c",-3,7),"execute if score #ev_o isekai_t matches 3.. run "+SM("c",3,7),"execute if score #ev_o isekai_t matches 4 run "+SM("j","",9).replace('"isekai_ev"','"isekai_ev","isekai_jefe"').replace("Persis","CustomName:'{\"text\":\"Jefe de la incursión\",\"color\":\"dark_red\"}',Persis")]))
 w("evento_gana",'''
+scoreboard players add @a[distance=..100,tag=socio_aventura] meritos 3
 give @a[distance=..100] magic_coins:gold_coin 2
 give @a[distance=..100] magic_coins:silver_coin 20
 experience add @a[distance=..100] 200 points
@@ -398,6 +418,14 @@ scoreboard objectives add isekai_v dummy
 scoreboard objectives add isekai_casa dummy
 scoreboard objectives add isekai_dia dummy
 scoreboard objectives add isekai_hechas dummy
+scoreboard objectives add banco trigger
+scoreboard objectives add hospedaje trigger
+scoreboard objectives add gremio trigger
+scoreboard objectives add saldo dummy
+scoreboard objectives add espacios dummy
+scoreboard objectives add salida dummy
+scoreboard objectives add meritos dummy
+scoreboard objectives add dormir minecraft.custom:minecraft.sleep_in_bed
 scoreboard objectives add hogar trigger
 scoreboard objectives add viaje trigger
 scoreboard objectives add raza trigger
@@ -405,7 +433,7 @@ scoreboard objectives add forjar trigger
 scoreboard objectives add misiones trigger
 '''+"\n".join(f"scoreboard objectives add isekai_{k}{i} dummy" for i in(1,2,3) for k in "bhp")+'''
 gamerule sendCommandFeedback false
-gamerule spawnRadius 2
+gamerule spawnRadius 0
 gamerule mobGriefing false
 gamerule commandModificationBlockLimit 300000
 function isekai:c/datos
@@ -467,6 +495,13 @@ old=open(F+"/jugador.mcfunction").read();
 maz=old[old.index("# Mazmorras"):old.index("# Al volver")]; pap_=old[old.index("# Titulos de"):].replace("isekai_prot","isekai_ahora")
 w("jugador",'''
 # Se ejecuta como cada jugador, 2 veces por segundo
+execute at @e[type=marker,tag=isekai_plaza,distance=..35,limit=1,sort=nearest] run function isekai:servicios
+scoreboard players set @s banco 0
+scoreboard players set @s hospedaje 0
+scoreboard players set @s gremio 0
+scoreboard players enable @s banco
+scoreboard players enable @s hospedaje
+scoreboard players enable @s gremio
 scoreboard players enable @s hogar
 scoreboard players enable @s viaje
 scoreboard players enable @s raza
@@ -487,7 +522,11 @@ execute if entity @s[tag=!isekai_cerca] if entity @e[type=marker,tag=isekai_forj
 execute if entity @s[tag=!isekai_cerca] if entity @e[type=marker,tag=isekai_gremio,distance=..5] run function isekai:cerca_gremio
 execute unless entity @e[type=marker,tag=isekai_pilar,distance=..9] unless entity @e[type=marker,tag=isekai_forja,distance=..9] unless entity @e[type=marker,tag=isekai_gremio,distance=..9] run tag @s remove isekai_cerca
 
-'''+maz+'''# Al volver a una ciudad, el respawn deja de ser el campamento
+'''+maz+'''# Al volver a una ciudad, vincula su iglesia
+execute if score @s dormir matches 1.. run tag @s remove iglesia_local
+scoreboard players reset @s dormir
+execute unless entity @e[type=marker,tag=isekai_plaza,distance=..72] run tag @s remove iglesia_local
+execute if entity @s[tag=!iglesia_local] if entity @e[type=marker,tag=isekai_plaza,distance=..60] run function isekai:respawn_ciudad
 execute if entity @s[tag=isekai_en_camp] if entity @e[type=marker,tag=isekai_plaza,distance=..48] run function isekai:respawn_ciudad
 
 '''+pap_)
@@ -501,6 +540,7 @@ tag @s add isekai_cerca
 tellraw @s ["",{"text":"\\n== Forja ==\\n","color":"gold","bold":true},{"text":"Pon en tu mano un arma o armadura y toca aquí: ","color":"yellow"},{"text":"[FORJAR]","color":"green","bold":true,"clickEvent":{"action":"run_command","value":"/trigger forjar set 1"}},{"text":"\\nCada nivel la hace más fuerte, hasta +10. Pide 4 de hierro (desde +5: 2 diamantes) y plata. Desde +4 puede fallar.","color":"gray"}]''')
 w("cerca_gremio",'''
 tag @s add isekai_cerca
+tellraw @s {"text":"Registro y grupos: /trigger gremio"}
 function isekai:misiones_lista''')
 w("hogar",'''
 # Regreso a tu ciudad de origen (como en Log Horizon): /trigger hogar
@@ -512,8 +552,9 @@ execute if score @s isekai_v matches 0 run scoreboard players set @s isekai_v 1
 tag @s remove isekai_en_camp
 function isekai:viaje_ir''')
 w("respawn_ciudad",'''
-# El jugador revive en la plaza de la ciudad donde esta
-execute at @e[type=marker,tag=isekai_plaza,distance=..60,limit=1,sort=nearest] run spawnpoint @s ~ ~ ~6
+# El jugador revive en la iglesia de la ciudad donde esta
+execute at @e[type=marker,tag=isekai_plaza,distance=..60,limit=1,sort=nearest] run spawnpoint @s ~34 ~ ~-18
+tag @s add iglesia_local
 tag @s remove isekai_en_camp
 tag @s remove isekai_junto''')
 w("bienvenida",'''
@@ -527,8 +568,10 @@ give @s magic_coins:silver_coin 25
 tellraw @s {"text":"Bienvenido a Isekai RPG. Has reencarnado en Aurelia, la ciudad inicial.","color":"gold","bold":true}
 tellraw @s {"text":"Acércate al pilar del centro: elige la ciudad de tu raza y viaja. En el Gremio están las misiones del día.","color":"yellow"}
 tellraw @s {"text":"Protege tu casa: mapa (tecla M) y reclama tus terrenos. Mochila: tecla B. Volver a tu ciudad: /trigger hogar","color":"aqua"}''')
-p=F+"/campamento_llegar.mcfunction"; t=open(p).read()
-if "isekai:mazmorra" not in t: open(p,"w").write(t.rstrip("\n")+"\nadvancement grant @s only isekai:mazmorra\n")
+w("campamento_llegar", """
+tag @s add isekai_junto
+title @s actionbar {"text":"Campamento seguro. Revives en la iglesia.","color":"gold"}
+advancement grant @s only isekai:mazmorra""")
 for f in("plaza","mercaderes"): 
     p=f"{F}/{f}.mcfunction"; os.path.exists(p) and os.remove(p)
 open(R[:-6]+"minecraft"+"/tags/function/load.json","w").write('{"values":["isekai:cargar"]}')
@@ -562,3 +605,146 @@ execute store result score @s isekai_t run ftbchunks claim''')
 p=F+"/casa.mcfunction"; t=open(p).read().replace("tag=isekai_ahora","tag=isekai_ciu").replace("scoreboard players set @s isekai_t 0\nexecute store result score @s isekai_t run ftbchunks claim\n","function isekai:reclamar\n"); open(p,"w").write(t)
 
 open(F+"/borrar.mcfunction","w").write("# Quita una criatura sin dejar botin: cae fuera del mundo y muere (algunas de Tensura no mueren solo por caer)\nexecute at @s run tp @s ~ -400 ~\nkill @s\n")
+
+# Servicios de ciudad. Todas las posiciones parten del marcador de plaza (suelo + 1).
+w("servicios", """
+execute positioned ~19 ~5 ~12 positioned ~-5 ~ ~-5 if entity @s[dx=10,dy=4,dz=10] run function isekai:posada/cuarto
+execute if score @s hospedaje matches 1..3 positioned ~19 ~ ~12 if entity @s[distance=..7] run function isekai:posada/pagar
+execute if score @s banco matches 1.. positioned ~-19 ~ ~-12 if entity @s[distance=..7] run function isekai:banco/menu
+execute if score @s gremio matches 1.. positioned ~-19 ~ ~12 if entity @s[distance=..7] run function isekai:gremio/menu
+""")
+w("posada/cuarto", """
+execute store result score #hoy isekai_t run time query day
+execute if score @s salida > #hoy isekai_t run return 1
+tp @s ~5 ~-5 ~5
+tellraw @s {"text":"Recepción · 1, 7 o 30 días de juego. Usa /trigger hospedaje set 1, 2 o 3. Precios 5, 25 o 90 plata.","color":"yellow"}
+""")
+w("posada/pagar", """
+execute store result score #hoy isekai_t run time query day
+execute if score @s salida > #hoy isekai_t run return run tellraw @s {"text":"Tu estancia sigue activa."}
+"""+"\n".join(f"execute if score @s hospedaje matches {i} run function isekai:posada/reserva {{n:{precio},dias:{dias}}}" for i,(precio,dias) in enumerate([(5,1),(25,7),(90,30)],1)))
+w("posada/reserva", """
+execute store result score #ok isekai_t run clear @s magic_coins:silver_coin 0
+execute unless score #ok isekai_t matches $(n).. run return run tellraw @s {"text":"Faltan monedas.","color":"red"}
+clear @s magic_coins:silver_coin $(n)
+scoreboard players operation @s salida = #hoy isekai_t
+scoreboard players add @s salida $(dias)
+tellraw @s ["Estancia pagada hasta el amanecer del día ",{"score":{"name":"@s","objective":"salida"}}]
+""")
+# Clave de cuenta derivada del UUID completo. El jugador solo elige el índice.
+w("banco/menu", """
+scoreboard players add @s saldo 0
+execute unless score @s espacios matches 1.. run scoreboard players set @s espacios 540
+execute if score @s banco matches 1 run tellraw @s ["Banco · Plata ",{"score":{"name":"@s","objective":"saldo"}}," · Espacios ",{"score":{"name":"@s","objective":"espacios"}}," · /trigger banco set 2 deposita 10, 3 retira 10, 4 compra 540 espacios por 5 oro. Guardar 1001, retirar 10001, consultar 20001 para el espacio 1."]
+execute if score @s banco matches 2 run function isekai:banco/deposito
+execute if score @s banco matches 3 run function isekai:banco/retiro
+execute if score @s banco matches 4 run function isekai:banco/ampliar
+execute if score @s banco matches 1001.. run function isekai:banco/espacio
+""")
+w("banco/deposito", """
+execute if score @s saldo matches 2147483638.. run return 0
+execute store result score #mon isekai_t run clear @s magic_coins:silver_coin 0
+execute if score #mon isekai_t matches ..9 run return run tellraw @s {"text":"Necesitas 10 de plata."}
+clear @s magic_coins:silver_coin 10
+scoreboard players add @s saldo 10
+tellraw @s ["Saldo ",{"score":{"name":"@s","objective":"saldo"}}]
+""")
+w("banco/retiro", """
+execute if data entity @s SelectedItem run return run tellraw @s {"text":"Deja la mano libre."}
+execute if score @s saldo matches ..9 run return run tellraw @s {"text":"Saldo insuficiente."}
+execute store success score #ok isekai_t run item replace entity @s weapon.mainhand with magic_coins:silver_coin 10
+execute if score #ok isekai_t matches 1 run scoreboard players remove @s saldo 10
+tellraw @s ["Saldo ",{"score":{"name":"@s","objective":"saldo"}}]
+""")
+w("banco/ampliar", """
+execute if score @s espacios matches 5400.. run return run tellraw @s {"text":"Bóveda completa."}
+execute store result score #mon isekai_t run clear @s magic_coins:gold_coin 0
+execute if score #mon isekai_t matches ..4 run return run tellraw @s {"text":"Necesitas 5 de oro."}
+clear @s magic_coins:gold_coin 5
+scoreboard players add @s espacios 540
+tellraw @s ["Espacios ",{"score":{"name":"@s","objective":"espacios"}}]
+""")
+w("banco/espacio","\n".join(f"data modify storage isekai:tmp llave.u{i} set from entity @s UUID[{i}]" for i in range(4))+"""
+scoreboard players operation #slot isekai_t = @s banco
+execute if score @s banco matches 1001..9999 run scoreboard players remove #slot isekai_t 1000
+execute if score @s banco matches 10000..19999 run scoreboard players remove #slot isekai_t 10000
+execute if score @s banco matches 20000.. run scoreboard players remove #slot isekai_t 20000
+execute unless score #slot isekai_t matches 1.. run return 0
+execute if score #slot isekai_t > @s espacios run return run tellraw @s {"text":"Espacio no contratado."}
+execute store result storage isekai:tmp llave.s int 1 run scoreboard players get #slot isekai_t
+function isekai:banco/operar with storage isekai:tmp llave
+""")
+key="u$(u0)_$(u1)_$(u2)_$(u3).s$(s)"
+w("banco/operar", """
+execute if score @s banco matches 1001..9999 run return run function isekai:banco/guardar with storage isekai:tmp llave
+execute unless data storage isekai:bovedas KEY run return run tellraw @s {"text":"Espacio vacío."}
+execute if score @s banco matches 20001.. run return run tellraw @s ["Contenido ",{"nbt":"KEY.id","storage":"isekai:bovedas"}," × ",{"nbt":"KEY.count","storage":"isekai:bovedas"}]
+execute if data entity @s SelectedItem run return run tellraw @s {"text":"Deja la mano libre."}
+execute if entity @e[tag=isekai_aux,type=armor_stand,distance=..1] run return 0
+summon armor_stand ~ ~ ~ {Tags:["isekai_aux"],Invisible:1b,Marker:1b,NoGravity:1b}
+execute store success score #copia isekai_t run data modify entity AUX HandItems[0] set from storage isekai:bovedas KEY
+scoreboard players set #ok isekai_t 0
+execute if score #copia isekai_t matches 1 store success score #ok isekai_t run item replace entity @s weapon.mainhand from entity AUX weapon.mainhand
+item replace entity AUX weapon.mainhand with air
+kill AUX
+execute if score #ok isekai_t matches 1 run data remove storage isekai:bovedas KEY""".replace("KEY",key).replace("AUX","@e[type=armor_stand,tag=isekai_aux,distance=..1,limit=1]"))
+w("banco/guardar", """
+execute if data storage isekai:bovedas KEY run return run tellraw @s {"text":"Espacio ocupado."}
+execute unless data entity @s SelectedItem run return run tellraw @s {"text":"Sostén el objeto."}
+execute store success score #ok isekai_t run data modify storage isekai:bovedas KEY set from entity @s SelectedItem
+execute unless score #ok isekai_t matches 1 run return 0
+execute store success score #ok isekai_t run item replace entity @s weapon.mainhand with air
+execute if score #ok isekai_t matches 0 run data remove storage isekai:bovedas KEY
+execute if score #ok isekai_t matches 1 run tellraw @s {"text":"Guardado en $(s).","color":"green"}
+""".replace("KEY",key))
+# El registro es propio. FTB Teams conserva permisos, invitaciones y terrenos.
+grupos=["create","invite","join","kick","leave","allies add","allies remove","allies list"]
+menu=['tellraw @s {"text":"Gremio · /trigger gremio set 2 para registrarte. Oficios adicionales: 3 artesanía, 4 herrería, 5 cocina, 6 magia."}']
+for i,oficio in enumerate(("aventura","artesania","herreria","cocina","magia"),2):
+    menu.extend([f"execute if score @s gremio matches {i} run tag @s add socio_{oficio}",
+                 f'execute if entity @s[tag=socio_{oficio}] run tellraw @s {{"text":"Miembro de {oficio}","color":"green"}}'])
+menu.extend(["execute unless entity @s[tag=socio_aventura] run return 0",
+             "scoreboard players add @s meritos 0",
+             'tellraw @s ["Méritos ",{"score":{"name":"@s","objective":"meritos"}}]',
+             'execute if score #ev isekai_t matches 1 run tellraw @s {"text":"¡Emergencia! Viaja a la ciudad atacada y defiende la puerta sur.","color":"red"}',
+             "function isekai:misiones_lista"])
+for intervalo,nombre in zip(["0..4","5..14","15..34","35..69","70.."],["Novato","Bronce","Plata","Oro","Héroe"]):
+    menu.append(f'execute if score @s meritos matches {intervalo} run tellraw @s {{"text":"Rango de aventura · {nombre}","color":"gold"}}')
+for cmd,label in zip(grupos,["Crear","Invitar","Unirse","Expulsar","Salir","Aliar","Quitar alianza","Aliados"]):
+    menu.append("tellraw @s "+json.dumps({"text":"["+label+"]","color":"aqua","clickEvent":{"action":"suggest_command","value":"/ftbteams party "+cmd+" "}},ensure_ascii=False))
+w("gremio/menu","\n".join(menu))
+# Mantenimiento optativo desde el pilar, sin reconstruir ni borrar NPC.
+w("admin/actualizar", """
+execute unless entity @e[type=marker,tag=isekai_plaza,distance=..5] run return 0
+execute at @e[type=marker,tag=isekai_plaza,distance=..5,limit=1,sort=nearest] run function isekai:admin/comercio
+""")
+actualizar=[]
+for x,z,k in [(-9,-9,"constructor"),(9,-9,"aventurero"),(-9,9,"inmobiliaria"),(9,9,"cocinera"),(-17,-12,"banquero"),(21,-12,"sanadora"),(-17,10,"gremio"),(-30,12,"herrero"),(21,13,"posadera"),(32,12,"capitan"),(-31,-12,"maga"),(33,-25,"sacerdote"),(0,-54,"rey")]:
+    actualizar.append(f"execute positioned ~{x} ~ ~{z} run data modify entity @e[type=villager,tag=isekai_npc,distance=..3,limit=1,sort=nearest] Offers.Recipes set from storage isekai:n {k}")
+actualizar.append("fill ~5 ~-1 ~24 ~15 ~10 ~35 oak_planks replace minecraft:jigsaw")
+w("admin/comercio","\n".join(actualizar))
+
+# Solo por orden expresa de un operador situado en la plaza.
+reconstruir = [
+    'execute unless entity @s[type=player] run return 0',
+    'execute unless dimension minecraft:overworld run return 0',
+    'execute if score #ev isekai_t matches 1 run return run tellraw @s {"text":"Hay una incursión activa."}',
+    'execute store result score #presentes isekai_t if entity @a[distance=..160]',
+    'execute if score #presentes isekai_t matches 2.. run return run tellraw @s {"text":"Hay otros jugadores cerca."}'
+]
+for i in range(1,9):
+    x,y,z=XYZ[str(i)]
+    r=62 if i==1 else 42
+    reconstruir.append(f'execute positioned {x} {y} {z} if entity @s[distance=..7] if block ~ ~ ~ lodestone run return run function isekai:admin/obra{i}')
+    # Una comprobación por chunk de la muralla, cimentación y accesos.
+    chunks=set()
+    for cx in range((x-r-8)//16,(x+r+8)//16+1):
+        for cz in range((z-r-8)//16,(z+r+8)//16+1):
+            chunks.add((cx,cz))
+    for cx in range((x-14)//16,(x+14)//16+1):
+        for cz in range((z+r)//16,(z+r+27)//16+1):
+            chunks.add((cx,cz))
+    checks=" ".join(f"if loaded {cx*16} {y} {cz*16}" for cx,cz in sorted(chunks))
+    w(f"admin/obra{i}",f"""execute {checks} run return run function isekai:c/hacer {{i:{i}}}
+tellraw @s {{"text":"Falta cargar parte del terreno. Obra cancelada."}}""")
+w("admin/reconstruir","\n".join(reconstruir+['tellraw @s {"text":"Acércate al pilar de la ciudad."}']))

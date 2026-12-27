@@ -1,5 +1,6 @@
 $scoreboard players set @s isekai_h$(h) 1
 scoreboard players add @s isekai_hechas 1
+execute if entity @s[tag=socio_aventura] run scoreboard players add @s meritos 1
 $give @s magic_coins:silver_coin $(g)
 experience add @s 40 points
 playsound entity.player.levelup player @s

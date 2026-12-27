@@ -1,5 +1,5 @@
-# Allana el terreno: escalones suaves hacia afuera
-scoreboard players set #y isekai_t 45
+# Allana solo el interior de la muralla
+scoreboard players set #y isekai_t 30
 function isekai:c/suelo_alto
 scoreboard players set #y isekai_t -10
 function isekai:c/suelo_bajo
